@@ -49,8 +49,8 @@ SLIDES = [
         ('Creambath', [('Creambath cultusia', '80.000'), ('Creambath CBD', '120.000'), ('Creambath makarizo', '120.000'),
                        ('Creambath L’Oréal', '150.000'), ('Creambath L’Oréal warna', '175.000')])]),
     ('Treatment', [
-        ('Hair Treatment', [('Treatment ketombe', '120.000'), ('Treatment kutu anak (1-5 th) + catok', '175.000'), ('Treatment kutu dewasa + catok', '200.000'),
-                            ('Treatment rambut bercabang', '100.000'), ('Masker', '60.000')]),
+        ('Hair Treatment', [('Masker ketombe', '150.000'), ('Treatment ketombe', '250.000'), ('Treatment kutu anak (1-5 th) + catok', '175.000'), ('Treatment kutu dewasa + catok', '200.000'),
+                            ('Treatment rambut bercabang', '100.000')]),
         ('Keratin Treatment', [('Pendek (tipis - tebal)', '550.000'), ('Sedang (tipis - tebal)', '650.000 - 700.000'), ('Panjang', '600.000 - 800.000')]),
         ('Keratin Smoothing', [('Pendek', '350.000'), ('Sedang', '450.000 - 550.000'), ('Panjang', '600.000 - 800.000')]),
         ('Colouring Highlight', [('Pendek', '350.000'), ('Sedang', '450.000 - 700.000'), ('Panjang', '650.000 - 1.000.000')])]),

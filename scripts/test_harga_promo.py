@@ -45,7 +45,13 @@ def test_beauty_lice_treatment_with_catok():
 
 def test_beauty_other_rows_stay_50_percent_off():
     assert beauty_promo('Kuku asli cat eye') == ('100.000', '50.000')
-    assert beauty_promo('Masker') == ('60.000', '30.000')
+    assert beauty_promo('Treatment rambut bercabang') == ('100.000', '50.000')
+
+def test_beauty_dandruff_mask_and_treatment():
+    assert beauty_promo('Masker ketombe') == ('150.000', '75.000')
+    assert beauty_promo('Treatment ketombe') == ('250.000', '125.000')
+    hair = [r[0] for _, secs in SLIDES for t, rows in secs if t == 'Hair Treatment' for r in rows]
+    assert 'Masker' not in hair and len(hair) == 5
 
 def cowok_promo(name):
     for _, secs in SLIDES_COWOK:
