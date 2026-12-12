@@ -41,13 +41,15 @@ def smoothstep(value):
     return value * value * (3 - 2 * value)
 
 base = Image.open(BASE).convert('RGB')
-# Keep the original circular logo but exclude the poster's outer drop shadow.
+# Keep the original circular logo artwork, without its outer ring and drop shadow.
 LOGO_BOX = (145, 135, 475, 465)
 logo = base.crop(LOGO_BOX).convert('RGBA')
 S = 4
 logo_mask = Image.new('L', (logo.width * S, logo.height * S), 0)
 ld = ImageDraw.Draw(logo_mask)
-ld.ellipse((8 * S, 8 * S, (logo.width - 8) * S, (logo.height - 8) * S), fill=255)
+# Inside the gold/pink ring only: the owner wants the logo without its border.
+LCX, LCY, LR = 165, 181.5, 133
+ld.ellipse(((LCX - LR) * S, (LCY - LR) * S, (LCX + LR) * S, (LCY + LR) * S), fill=255)
 logo.putalpha(logo_mask.resize(logo.size, Image.LANCZOS))
 
 # Lift only the original Beauty / Salon & Spa ink; its paper backdrop stays transparent.

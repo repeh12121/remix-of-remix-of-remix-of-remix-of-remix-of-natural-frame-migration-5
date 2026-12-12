@@ -53,3 +53,4 @@
 - [x] Rapikan header Beauty: gunakan header asli utuh agar teks jelas tanpa bayangan tambahan
 - [x] Header nail art: pertahankan foto sebagai latar dan hanya redupkan, tanpa bidang pink pengganti
 - [x] Header nail art: foto full tanpa redup, header dibuat ulang (tulisan Beauty lebih besar dengan garis tepi putih) agar jelas
+- [x] Logo nail art tanpa border

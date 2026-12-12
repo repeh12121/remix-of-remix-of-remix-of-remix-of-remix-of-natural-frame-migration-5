@@ -22,8 +22,8 @@ import majalah1 from "@/assets/ggs-beauty-majalah-lembut-01-nail.png.asset.json"
 import majalah2 from "@/assets/ggs-beauty-majalah-lembut-02-hair.png.asset.json";
 import majalah3 from "@/assets/ggs-beauty-majalah-lembut-03-pedicure-massage.png.asset.json";
 import majalah4 from "@/assets/ggs-beauty-majalah-lembut-04-suasana-salon.png.asset.json";
-import nailArt1 from "@/assets/ggs-beauty-nail-art-header-jelas-01.png.asset.json";
-import nailArt2 from "@/assets/ggs-beauty-nail-art-header-jelas-02.png.asset.json";
+import nailArt1 from "@/assets/ggs-beauty-nail-art-logo-polos-01.png.asset.json";
+import nailArt2 from "@/assets/ggs-beauty-nail-art-logo-polos-02.png.asset.json";
 import videoMajalah from "@/assets/ggs-beauty-hari-ini-grid.mp4.asset.json";
 import contactCenter from "@/assets/ggs-contact-center-beauty-barber.png.asset.json";
 import { PakemCowok } from "@/components/pakem-cowok";
