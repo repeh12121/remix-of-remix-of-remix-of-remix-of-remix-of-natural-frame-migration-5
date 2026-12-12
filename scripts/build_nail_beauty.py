@@ -4,7 +4,8 @@ Each photo fills the whole canvas proportionally, including behind the header.
 The crisp original logo and wordmark sit above the undimmed photo without an added shadow.
 No veil, title or page number covers the main photo.
 A gentle deterministic skin cleanup evens the hands while preserving the nails and fine detail.
-Environment: BEAUTY_BASE (poster PNG), BEAUTY_PHOTOS (beauty_light.py FSR1.png/FSR2.png/FSR3.png).
+Environment: BEAUTY_BASE (poster PNG), BEAUTY_PHOTOS (beauty_light.py FSR1.png/FSR2.png/FSR3.png;
+FSR4.png is the owner's photo enlarged by scripts/perbesar_foto.py).
 Output directory is argv[1]."""
 from PIL import Image, ImageDraw, ImageFilter, ImageEnhance, ImageOps, ImageFont
 from scipy.ndimage import gaussian_filter
@@ -95,6 +96,32 @@ word_pixels = np.asarray(wordmark.convert('RGB'), dtype=np.int16)
 difference = np.max(np.abs(word_pixels - np.array(PAPER, dtype=np.int16)), axis=2)
 word_alpha = np.clip((difference - 18) / 28 * 255, 0, 255).astype(np.uint8)
 wordmark.putalpha(Image.fromarray(word_alpha))
+# Re-matte the lifted ink so it does not break up in the download: each pixel's coverage is how
+# far it sits between the paper and its ink colour (Beauty above SPLIT, Salon & Spa below), the
+# coverage edge is tightened a little at four times the size, and the ink is filled flat.
+ww, wh = wordmark.size
+SPLIT = 154
+solid = word_alpha > 200
+paper = np.array(PAPER, np.float32)
+ink = np.zeros((wh, ww, 3), np.uint8)
+cover = np.zeros((wh, ww), np.float32)
+for rows in (slice(0, SPLIT), slice(SPLIT, wh)):
+    colour = np.median(word_pixels[rows][solid[rows]], axis=0).astype(np.float32)
+    ink[rows] = colour
+    axis = colour - paper
+    cover[rows] = np.clip((word_pixels[rows] - paper) @ axis / (axis @ axis), 0, 1)
+# The tail of the y dips below SPLIT: keep it in the Beauty ink.
+from scipy.ndimage import binary_dilation
+top_colour = ink[0].astype(np.float32)[0]
+tail = np.zeros((wh, ww), bool)
+tail[SPLIT:SPLIT + 12] = binary_dilation(solid[SPLIT - 1], iterations=10)[None, :]
+axis = top_colour - paper
+ink[tail] = top_colour
+cover[tail] = np.clip((word_pixels[tail] - paper) @ axis / (axis @ axis), 0, 1)
+big = Image.fromarray((cover * 255).astype(np.uint8)).resize((ww * 4, wh * 4), Image.BICUBIC)
+big = big.point(lambda v: max(0, min(255, round((v - 127.5) * 1.8 + 127.5))))
+wordmark = Image.fromarray(ink).convert('RGBA')
+wordmark.putalpha(big.resize((ww, wh), Image.LANCZOS))
 
 # Full photo, no dulling: the original wordmark is enlarged and given a clean white keyline
 # (an outline, not a shadow) so Beauty / Salon & Spa reads on any part of the photo.
