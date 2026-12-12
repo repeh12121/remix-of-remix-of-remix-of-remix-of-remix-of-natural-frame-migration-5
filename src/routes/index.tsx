@@ -22,8 +22,8 @@ import majalah1 from "@/assets/ggs-beauty-majalah-lembut-01-nail.png.asset.json"
 import majalah2 from "@/assets/ggs-beauty-majalah-lembut-02-hair.png.asset.json";
 import majalah3 from "@/assets/ggs-beauty-majalah-lembut-03-pedicure-massage.png.asset.json";
 import majalah4 from "@/assets/ggs-beauty-majalah-lembut-04-suasana-salon.png.asset.json";
-import nailArt1 from "@/assets/ggs-beauty-nail-art-header-redup-01.png.asset.json";
-import nailArt2 from "@/assets/ggs-beauty-nail-art-header-redup-02.png.asset.json";
+import nailArt1 from "@/assets/ggs-beauty-nail-art-header-jelas-01.png.asset.json";
+import nailArt2 from "@/assets/ggs-beauty-nail-art-header-jelas-02.png.asset.json";
 import videoMajalah from "@/assets/ggs-beauty-hari-ini-grid.mp4.asset.json";
 import contactCenter from "@/assets/ggs-contact-center-beauty-barber.png.asset.json";
 import { PakemCowok } from "@/components/pakem-cowok";
@@ -74,8 +74,8 @@ const LIBUR: Poster[] = [
 ];
 
 const CEWEK_TERBARU: Poster[] = [
-  { label: "Nail Art 1", src: nailArt1.url, file: "ggs-beauty-nail-art-01-HD.png", alt: "GGS Beauty Nail Art slide 1: foto tangan dengan kuku cokelat metalik memenuhi seluruh kanvas, latar foto di header hanya diredupkan lembut, tulisan Beauty dan Salon & Spa jelas tanpa bayangan tambahan, dengan logo dan pita footer asli" },
-  { label: "Nail Art 2", src: nailArt2.url, file: "ggs-beauty-nail-art-02-HD.png", alt: "GGS Beauty Nail Art slide 2: foto kuku cokelat metalik dan nampan GGS Studio Beauty memenuhi seluruh kanvas, latar foto di header hanya diredupkan lembut, tulisan Beauty dan Salon & Spa jelas tanpa bayangan tambahan, dengan logo dan pita footer asli" },
+  { label: "Nail Art 1", src: nailArt1.url, file: "ggs-beauty-nail-art-01-HD.png", alt: "GGS Beauty Nail Art slide 1: foto tangan dengan kuku cokelat metalik memenuhi seluruh kanvas, foto tetap penuh tanpa diredupkan, tulisan Beauty dan Salon & Spa diperbesar dengan garis tepi putih agar jelas, dengan logo dan pita footer asli" },
+  { label: "Nail Art 2", src: nailArt2.url, file: "ggs-beauty-nail-art-02-HD.png", alt: "GGS Beauty Nail Art slide 2: foto kuku cokelat metalik dan nampan GGS Studio Beauty memenuhi seluruh kanvas, foto tetap penuh tanpa diredupkan, tulisan Beauty dan Salon & Spa diperbesar dengan garis tepi putih agar jelas, dengan logo dan pita footer asli" },
   { label: "Video Grid", src: videoMajalah.url, file: "ggs-beauty-hari-ini-grid.mp4", alt: "Video Hari Ini di GGS Beauty gaya grid: halaman Nail, Hair, Pedicure & Massage dan Suasana Salon berisi beberapa foto, bergeser seperti carousel dan berulang, dengan header dan footer GGS Beauty", video: { poster: dokumentasi.url } },
   { label: "Majalah 1: Nail", src: majalah1.url, file: "ggs-beauty-majalah-1-nail-HD.png", alt: "GGS Beauty gaya majalah, halaman 01 Nail: tiga foto dokumentasi layanan nail di salon, dengan header dan footer GGS Beauty" },
   { label: "Majalah 2: Hair", src: majalah2.url, file: "ggs-beauty-majalah-2-hair-HD.png", alt: "GGS Beauty gaya majalah, halaman 02 Hair: foto dokumentasi hair treatment dan hair styling, dengan header dan footer GGS Beauty" },

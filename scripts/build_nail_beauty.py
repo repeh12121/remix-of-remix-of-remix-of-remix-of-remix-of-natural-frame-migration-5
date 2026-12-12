@@ -58,6 +58,19 @@ difference = np.max(np.abs(word_pixels - np.array(PAPER, dtype=np.int16)), axis=
 word_alpha = np.clip((difference - 18) / 28 * 255, 0, 255).astype(np.uint8)
 wordmark.putalpha(Image.fromarray(word_alpha))
 
+# Full photo, no dulling: the original wordmark is enlarged and given a clean white keyline
+# (an outline, not a shadow) so Beauty / Salon & Spa reads on any part of the photo.
+WS = 1.3
+word_big = wordmark.resize((round(wordmark.width * WS), round(wordmark.height * WS)), Image.LANCZOS)
+PADW = 14
+canvas_w = Image.new('RGBA', (word_big.width + 2 * PADW, word_big.height + 2 * PADW), (0, 0, 0, 0))
+canvas_w.paste(word_big, (PADW, PADW), word_big)
+word_big = canvas_w
+ka = word_big.getchannel('A').point(lambda v: 255 if v > 40 else 0).filter(ImageFilter.MaxFilter(17)).filter(ImageFilter.GaussianBlur(1.5))
+word_keyline = Image.new('RGBA', word_big.size, (255, 255, 255, 255))
+word_keyline.putalpha(ka)
+WORD_POS = (2045 + 20 - word_big.width, 300 - word_big.height // 2)
+
 # A translucent paper tint dulls the same header photo, then fades smoothly into it.
 tint_mask = Image.new('L', (W, FADE), 148)
 fade_mask = Image.new('L', (1, FADE))
@@ -92,13 +105,11 @@ for stem, number in PAGES:
     left = (photo.width - W) // 2
     top = (photo.height - H) // 2
     img = photo.crop((left, top, left + W, top + H))
-    header_photo = img.crop((0, 0, W, FADE)).filter(ImageFilter.GaussianBlur(22))
-    dulled = Image.composite(Image.new('RGB', (W, FADE), PAPER), header_photo, tint_mask)
-    img.paste(dulled, (0, 0), fade_mask)
     img.paste(logo, LOGO_BOX[:2], logo)
-    img.paste(wordmark, WORD_BOX[:2], wordmark)
+    img.paste(word_keyline, WORD_POS, word_keyline)
+    img.paste(word_big, WORD_POS, word_big)
     img.paste(base, (0, 0), pm)
     out = f'{OUT}ggs-beauty-nail-art-full-bleed-{number}.png'
     img.save(out, optimize=True)
     img.resize((900, 1200), Image.LANCZOS).save(f'{OUT}preview-full-bleed-{number}.png')
-    print(out, 'same photo dulled behind a clear header', (W, H))
+    print(out, 'full photo with keylined header', (W, H))
