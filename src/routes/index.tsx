@@ -14,7 +14,7 @@ import beautyBaru from "@/assets/ggs-beauty-libur-footer-polos.png.asset.json";
 import promo from "@/assets/ggs-promo-weekend-beauty-50-barber-potong-20.png.asset.json";
 import syarat from "@/assets/ggs-promo-weekend-syarat-reservasi-15.png.asset.json";
 import reminder from "@/assets/ggs-reminder-promo-minggu-13-desember.png.asset.json";
-import story from "@/assets/ggs-story-reservasi-nail-menyatu.png.asset.json";
+import story from "@/assets/ggs-story-reservasi-nail-menyatu-halus.png.asset.json";
 import kolab from "@/assets/ggs-beauty-cowok-libur-kolaborasi.png.asset.json";
 import cowok from "@/assets/ggs-cowok-libur-latar-foto.png.asset.json";
 import dokumentasi from "@/assets/ggs-beauty-dokumentasi-lembut.png.asset.json";

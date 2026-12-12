@@ -43,3 +43,5 @@
 - [x] Kurangi ruang kosong di atas header dan dekatkan shape footer ke kartu story.
 
 - [x] Ubah Story Reservasi menjadi latar foto menyatu tanpa kartu terpisah; rapikan header dan footer.
+
+- [x] Turunkan bentuk footer story dan perhalus bayangan warna
