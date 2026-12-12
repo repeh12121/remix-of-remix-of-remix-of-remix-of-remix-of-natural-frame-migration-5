@@ -34,18 +34,35 @@ FY0, FR = round(1253.5 * (W / 1050)) + 20, 54
 
 
 def clean_hands(photo):
-    """Restrained skin-only chroma smoothing; preserve nail colour and glitter."""
+    """Clean and even the hands like the owner's reference, without touching nails."""
     x = np.asarray(photo.convert("RGB"), np.float32) / 255
     r, g, b = x[..., 0], x[..., 1], x[..., 2]
     lum = x @ np.array([.299, .587, .114], np.float32)
     saturation = (x.max(2) - x.min(2)) / np.maximum(x.max(2), .001)
-    skin = ((r > g * 1.015) & (g > b * 1.01) & (r - b > .035) &
-            (lum > .38) & (saturation < .5)).astype(np.float32)
-    mask = gaussian_filter(skin, 3)[..., None]
-    smooth = np.asarray(photo.filter(ImageFilter.GaussianBlur(3)), np.float32) / 255
-    cleaned = x * (1 - .12 * mask) + smooth * (.12 * mask)
-    tint = np.array([1.015, .995, 1.005], np.float32)
-    cleaned = cleaned * (1 - .45 * mask) + np.clip(cleaned * tint, 0, 1) * (.45 * mask)
+    # Include darker folds and shadows in the cleanup, but reject saturated pink
+    # polish, red polish and gold jewellery so their colour and glitter stay intact.
+    skin = ((r > g * 1.008) & (g > b * .995) & (r - b > .025) &
+            (lum > .20) & (saturation < .62))
+    polish = ((r > g * 1.22) & (b > g * .88) & (saturation > .22)) | ((r > g * 1.35) & (saturation > .42))
+    jewellery = (r > g * 1.05) & (g > b * 1.25) & (saturation > .45)
+    skin = skin & ~polish & ~jewellery
+    # Tiny white oil highlights sit inside the hands and otherwise fail the skin
+    # colour test. Include only highlights surrounded by skin, not the white tray.
+    support = gaussian_filter(skin.astype(np.float32), 5) > .22
+    skin = (skin | (support & (lum > .50) & (saturation < .30))).astype(np.float32)
+    mask = gaussian_filter(skin, 2.2)[..., None]
+    smooth = np.asarray(photo.filter(ImageFilter.GaussianBlur(6.5)), np.float32) / 255
+    cleaned = x * (1 - .72 * mask) + smooth * (.72 * mask)
+    even = gaussian_filter(cleaned, sigma=(9, 9, 0))
+    cleaned = cleaned * (1 - .16 * mask) + even * (.16 * mask)
+    # A light rosy lift evens the skin tone; oily highlights are gently compressed.
+    tint = np.array([1.035, 1.045, 1.055], np.float32)
+    cleaned = cleaned * (1 - .75 * mask) + np.clip(cleaned * tint, 0, 1) * (.75 * mask)
+    cleaned = cleaned * (1 + .06 * mask)
+    clean_lum = cleaned @ np.array([.299, .587, .114], np.float32)
+    compressed = np.where(clean_lum > .62, .62 + (clean_lum - .62) * .65, clean_lum)
+    factor = (compressed / np.maximum(clean_lum, .001)) * mask[..., 0] + (1 - mask[..., 0])
+    cleaned = cleaned * factor[..., None]
     return Image.fromarray((np.clip(cleaned, 0, 1) * 255).astype(np.uint8))
 
 
