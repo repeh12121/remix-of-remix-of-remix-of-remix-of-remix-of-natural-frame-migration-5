@@ -39,3 +39,7 @@
 - [x] Tambahkan foto nail art realistis ke Story Reservasi: tangan pelanggan, karyawan bermasker dan blazer pink; identitas tetap.
 
 - [x] Rapikan ukuran dan jarak header–footer pada Story Reservasi, tetap menggunakan identitas gabungan.
+
+- [x] Kurangi ruang kosong di atas header dan dekatkan shape footer ke kartu story.
+
+- [x] Ubah Story Reservasi menjadi latar foto menyatu tanpa kartu terpisah; rapikan header dan footer.
