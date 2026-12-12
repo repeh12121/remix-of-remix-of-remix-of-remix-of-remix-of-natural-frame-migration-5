@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "0f739a15-165d-4c58-8591-eebf4cd88767",
-  "project_id": "eb877482-9973-4b81-a567-fe9f7421fcf3",
-  "url": "/__l5e/assets-v1/0f739a15-165d-4c58-8591-eebf4cd88767/ggs-reminder-promo-minggu-13-desember.png",
-  "r2_key": "a/v1/eb877482-9973-4b81-a567-fe9f7421fcf3/0f739a15-165d-4c58-8591-eebf4cd88767/ggs-reminder-promo-minggu-13-desember.png",
-  "original_filename": "ggs-reminder-promo-minggu-13-desember.png",
-  "size": 630204,
   "content_type": "image/png",
-  "created_at": "2026-12-12T08:23:10Z"
+  "created_at": "2026-12-12T08:23:10Z",
+  "original_filename": "ggs-reminder-promo-minggu-13-desember.png",
+  "project_id": "0118bfcc-7ef3-4a02-9173-ab981f4c3779",
+  "r2_key": "a/v1/0118bfcc-7ef3-4a02-9173-ab981f4c3779/0f739a15-165d-4c58-8591-eebf4cd88767/ggs-reminder-promo-minggu-13-desember.png",
+  "size": 630204,
+  "url": "/__l5e/assets-v1/0f739a15-165d-4c58-8591-eebf4cd88767/ggs-reminder-promo-minggu-13-desember.png",
+  "version": 1
 }

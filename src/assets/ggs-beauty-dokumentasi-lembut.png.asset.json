@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "69ea722c-a228-49d8-8247-c451bf250605",
-  "project_id": "eb877482-9973-4b81-a567-fe9f7421fcf3",
-  "url": "/__l5e/assets-v1/69ea722c-a228-49d8-8247-c451bf250605/ggs-beauty-dokumentasi-lembut.png",
-  "r2_key": "a/v1/eb877482-9973-4b81-a567-fe9f7421fcf3/69ea722c-a228-49d8-8247-c451bf250605/ggs-beauty-dokumentasi-lembut.png",
-  "original_filename": "ggs-beauty-dokumentasi-lembut.png",
-  "size": 5065163,
   "content_type": "image/png",
-  "created_at": "2026-12-12T07:07:47Z"
+  "created_at": "2026-12-12T07:07:47Z",
+  "original_filename": "ggs-beauty-dokumentasi-lembut.png",
+  "project_id": "0118bfcc-7ef3-4a02-9173-ab981f4c3779",
+  "r2_key": "a/v1/0118bfcc-7ef3-4a02-9173-ab981f4c3779/69ea722c-a228-49d8-8247-c451bf250605/ggs-beauty-dokumentasi-lembut.png",
+  "size": 5065163,
+  "url": "/__l5e/assets-v1/69ea722c-a228-49d8-8247-c451bf250605/ggs-beauty-dokumentasi-lembut.png",
+  "version": 1
 }

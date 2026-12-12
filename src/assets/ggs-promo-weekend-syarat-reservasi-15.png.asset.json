@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "bebf975a-0ab9-43a1-a60c-a6fb22b32564",
-  "project_id": "eb877482-9973-4b81-a567-fe9f7421fcf3",
-  "url": "/__l5e/assets-v1/bebf975a-0ab9-43a1-a60c-a6fb22b32564/ggs-promo-weekend-syarat-reservasi-15.png",
-  "r2_key": "a/v1/eb877482-9973-4b81-a567-fe9f7421fcf3/bebf975a-0ab9-43a1-a60c-a6fb22b32564/ggs-promo-weekend-syarat-reservasi-15.png",
-  "original_filename": "ggs-promo-weekend-syarat-reservasi-15.png",
-  "size": 1937067,
   "content_type": "image/png",
-  "created_at": "2026-12-12T07:54:17Z"
+  "created_at": "2026-12-12T07:54:17Z",
+  "original_filename": "ggs-promo-weekend-syarat-reservasi-15.png",
+  "project_id": "0118bfcc-7ef3-4a02-9173-ab981f4c3779",
+  "r2_key": "a/v1/0118bfcc-7ef3-4a02-9173-ab981f4c3779/bebf975a-0ab9-43a1-a60c-a6fb22b32564/ggs-promo-weekend-syarat-reservasi-15.png",
+  "size": 1937067,
+  "url": "/__l5e/assets-v1/bebf975a-0ab9-43a1-a60c-a6fb22b32564/ggs-promo-weekend-syarat-reservasi-15.png",
+  "version": 1
 }
