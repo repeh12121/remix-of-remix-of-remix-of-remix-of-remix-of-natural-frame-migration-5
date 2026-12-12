@@ -42,15 +42,17 @@ def smoothstep(value):
 
 base = Image.open(BASE).convert('RGB')
 # Keep the original circular logo artwork, without its outer ring and drop shadow.
-LOGO_BOX = (145, 135, 475, 465)
-logo = base.crop(LOGO_BOX).convert('RGBA')
+# The owner's HD logo (checkerboard baked in), cut to its outer gold ring and downsampled once.
+LOGO_HD = os.environ.get('BEAUTY_LOGO', '/tmp/nail-beauty/logo-hd.png')
+hd = Image.open(LOGO_HD).convert('RGBA')
 S = 4
-logo_mask = Image.new('L', (logo.width * S, logo.height * S), 0)
-ld = ImageDraw.Draw(logo_mask)
-# Inside the gold/pink ring only: the owner wants the logo without its border.
-LCX, LCY, LR = 165, 181.5, 133
-ld.ellipse(((LCX - LR) * S, (LCY - LR) * S, (LCX + LR) * S, (LCY + LR) * S), fill=255)
-logo.putalpha(logo_mask.resize(logo.size, Image.LANCZOS))
+m = Image.new('L', (hd.width * S, hd.height * S), 0)
+ImageDraw.Draw(m).ellipse((3 * S, 3 * S, 1239 * S, 1225 * S), fill=255)
+hd.putalpha(m.resize(hd.size, Image.LANCZOS))
+hd = hd.crop((0, 0, 1242, 1228))
+LOGO_D = 340
+logo = hd.resize((LOGO_D, round(LOGO_D * 1228 / 1242)), Image.LANCZOS)
+LOGO_BOX = (140, 130)
 
 # Lift only the original Beauty / Salon & Spa ink; its paper backdrop stays transparent.
 WORD_BOX = (1670, 215, 2045, 405)
@@ -62,7 +64,7 @@ wordmark.putalpha(Image.fromarray(word_alpha))
 
 # Full photo, no dulling: the original wordmark is enlarged and given a clean white keyline
 # (an outline, not a shadow) so Beauty / Salon & Spa reads on any part of the photo.
-WS = 1.3
+WS = 1.0
 word_big = wordmark.resize((round(wordmark.width * WS), round(wordmark.height * WS)), Image.LANCZOS)
 PADW = 14
 canvas_w = Image.new('RGBA', (word_big.width + 2 * PADW, word_big.height + 2 * PADW), (0, 0, 0, 0))
@@ -107,7 +109,7 @@ for stem, number in PAGES:
     left = (photo.width - W) // 2
     top = (photo.height - H) // 2
     img = photo.crop((left, top, left + W, top + H))
-    img.paste(logo, LOGO_BOX[:2], logo)
+    img.paste(logo, LOGO_BOX, logo)
     img.paste(word_keyline, WORD_POS, word_keyline)
     img.paste(word_big, WORD_POS, word_big)
     img.paste(base, (0, 0), pm)
