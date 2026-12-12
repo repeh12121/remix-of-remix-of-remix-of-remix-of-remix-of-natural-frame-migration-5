@@ -159,6 +159,7 @@ for x in range(-FR, W + 2 * FR, 2 * FR):
     pd.ellipse(((x - FR) * S, (FY0 - FR) * S, (x + FR) * S, (FY0 + FR) * S), fill=255)
 pm = pm.resize((W, H), Image.LANCZOS)
 
+# --- pages (other full-frame Beauty slides exec everything above this marker)
 for stem, number in PAGES:
     photo = Image.open(PHOTOS + stem + '.png').convert('RGB')
     if number not in READY:
