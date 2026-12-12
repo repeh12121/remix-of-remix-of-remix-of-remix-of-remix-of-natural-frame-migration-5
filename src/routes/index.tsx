@@ -16,6 +16,10 @@ import syarat from "@/assets/ggs-promo-weekend-syarat-foto-kuku-pijat.png.asset.
 import kolab from "@/assets/ggs-beauty-cowok-libur-kolaborasi.png.asset.json";
 import cowok from "@/assets/ggs-cowok-libur-latar-foto.png.asset.json";
 import dokumentasi from "@/assets/ggs-beauty-dokumentasi-header-footer.png.asset.json";
+import majalah1 from "@/assets/ggs-beauty-majalah-01-nail.png.asset.json";
+import majalah2 from "@/assets/ggs-beauty-majalah-02-hair.png.asset.json";
+import majalah3 from "@/assets/ggs-beauty-majalah-03-pedicure-massage.png.asset.json";
+import majalah4 from "@/assets/ggs-beauty-majalah-04-suasana-salon.png.asset.json";
 import { PakemCowok } from "@/components/pakem-cowok";
 
 export const Route = createFileRoute("/")({
@@ -62,6 +66,10 @@ const LIBUR: Poster[] = [
 ];
 
 const CEWEK_TERBARU: Poster[] = [
+  { label: "Majalah 1: Nail", src: majalah1.url, file: "ggs-beauty-majalah-1-nail-HD.png", alt: "GGS Beauty gaya majalah, halaman 01 Nail: tiga foto dokumentasi layanan nail di salon, dengan header dan footer GGS Beauty" },
+  { label: "Majalah 2: Hair", src: majalah2.url, file: "ggs-beauty-majalah-2-hair-HD.png", alt: "GGS Beauty gaya majalah, halaman 02 Hair: foto dokumentasi hair treatment dan hair styling, dengan header dan footer GGS Beauty" },
+  { label: "Majalah 3: Pedicure & Massage", src: majalah3.url, file: "ggs-beauty-majalah-3-pedicure-massage-HD.png", alt: "GGS Beauty gaya majalah, halaman 03 Pedicure & Massage: foto dokumentasi pedicure dan massage, dengan header dan footer GGS Beauty" },
+  { label: "Majalah 4: Suasana Salon", src: majalah4.url, file: "ggs-beauty-majalah-4-suasana-salon-HD.png", alt: "GGS Beauty gaya majalah, halaman 04 Suasana Salon: foto ruang tunggu dan meja nail, dengan header dan footer GGS Beauty" },
   { label: "Dokumentasi Hari Ini", src: dokumentasi.url, file: "ggs-beauty-dokumentasi-hari-ini-HD.png", alt: "Hari Ini di GGS Beauty, Sabtu, 12 Desember 2026: header dan footer GGS Beauty dengan enam foto dokumentasi salon tanpa bingkai, nail, hair treatment, hair styling, pedicure, massage, dan ruang tunggu" },
 ];
 
