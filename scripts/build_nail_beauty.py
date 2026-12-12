@@ -20,7 +20,7 @@ K = W / 1050
 PAPER = (253, 240, 243)
 FY0, FR = round(1253.5 * K) + 20, 54
 HEAD, FADE = 500, 720
-PAGES = [('FSR1', '01'), ('FSR2', '02')]
+PAGES = [('FSR1', '01'), ('FSR2', '02'), ('FSR3', '03')]
 
 def clean_hands(photo):
     """Subtle skin-only chroma smoothing and cast correction; dark/metallic nails stay untouched."""

@@ -57,3 +57,4 @@
 
 - [x] Nail Art 1 & 2: logo HD pemilik dipasang, foto asli dipakai ulang (slide 1 = FullSizeRender-3, slide 2 = FullSizeRender-2)
 - [x] Ikon situs (favicon) dibuat dari logo HD
+- [x] Nail Art 3: slide ketiga dari foto baru (FullSizeRender-4), gaya sama
