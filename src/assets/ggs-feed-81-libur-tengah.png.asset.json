@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "e87ee4dd-5bd4-4ac1-a84b-85fd1b39614b",
-  "project_id": "4813461d-e5ba-4f37-921b-1516d8fb1755",
-  "url": "/__l5e/assets-v1/e87ee4dd-5bd4-4ac1-a84b-85fd1b39614b/ggs-feed-81-libur-tengah.png",
-  "r2_key": "a/v1/4813461d-e5ba-4f37-921b-1516d8fb1755/e87ee4dd-5bd4-4ac1-a84b-85fd1b39614b/ggs-feed-81-libur-tengah.png",
-  "original_filename": "ggs-feed-81-libur-tengah.png",
-  "size": 5540116,
   "content_type": "image/png",
-  "created_at": "2026-12-12T05:44:32Z"
+  "created_at": "2026-12-12T05:44:32Z",
+  "original_filename": "ggs-feed-81-libur-tengah.png",
+  "project_id": "eb877482-9973-4b81-a567-fe9f7421fcf3",
+  "r2_key": "a/v1/eb877482-9973-4b81-a567-fe9f7421fcf3/e87ee4dd-5bd4-4ac1-a84b-85fd1b39614b/ggs-feed-81-libur-tengah.png",
+  "size": 5540116,
+  "url": "/__l5e/assets-v1/e87ee4dd-5bd4-4ac1-a84b-85fd1b39614b/ggs-feed-81-libur-tengah.png",
+  "version": 1
 }
