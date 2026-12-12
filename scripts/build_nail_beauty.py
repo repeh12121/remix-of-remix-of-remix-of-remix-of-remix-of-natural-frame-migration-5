@@ -1,13 +1,12 @@
-"""Two full-frame GGS Beauty nail-art slides, 2160x2880, without braids or overlays.
+"""Three full-frame GGS Beauty nail-art slides, 2160x2880, without braids or overlays.
 The original Beauty logo, wordmark and scalloped footer come from the finished poster.
 Each photo fills the whole canvas proportionally, including behind the header.
-The header photo is softly dulled with a translucent fade, never replaced by a panel;
-the crisp original logo and wordmark sit above it without an added shadow.
+The crisp original logo and wordmark sit above the undimmed photo without an added shadow.
 No veil, title or page number covers the main photo.
 A gentle deterministic skin cleanup evens the hands while preserving the nails and fine detail.
-Environment: BEAUTY_BASE (poster PNG), BEAUTY_PHOTOS (beauty_light.py FSR1.png/FSR2.png).
+Environment: BEAUTY_BASE (poster PNG), BEAUTY_PHOTOS (beauty_light.py FSR1.png/FSR2.png/FSR3.png).
 Output directory is argv[1]."""
-from PIL import Image, ImageDraw, ImageFilter, ImageEnhance
+from PIL import Image, ImageDraw, ImageFilter, ImageEnhance, ImageOps
 from scipy.ndimage import gaussian_filter
 import numpy as np, os, sys
 
@@ -31,8 +30,8 @@ def clean_hands(photo):
     skin = ((r > g * 1.015) & (g > b * 1.01) & (r - b > .035) &
             (lum > .38) & (saturation < .5)).astype(np.float32)
     mask = gaussian_filter(skin, 3)[..., None]
-    smooth = np.asarray(photo.filter(ImageFilter.GaussianBlur(9)), np.float32) / 255
-    cleaned = x * (1 - .20 * mask) + smooth * (.20 * mask)
+    smooth = np.asarray(photo.filter(ImageFilter.GaussianBlur(3)), np.float32) / 255
+    cleaned = x * (1 - .12 * mask) + smooth * (.12 * mask)
     tint = np.array([1.015, .995, 1.005], np.float32)
     cleaned = cleaned * (1 - .45 * mask) + np.clip(cleaned * tint, 0, 1) * (.45 * mask)
     return Image.fromarray((np.clip(cleaned, 0, 1) * 255).astype(np.uint8))
@@ -103,12 +102,13 @@ for stem, number in PAGES:
     photo = ImageEnhance.Color(photo).enhance(1.035)
     photo = ImageEnhance.Contrast(photo).enhance(1.02)
     # Cover the entire canvas proportionally: no replacement backdrop and no stretching.
-    scale = max(W / photo.width, H / photo.height)
-    size = (round(photo.width * scale), round(photo.height * scale))
-    photo = photo.resize(size, Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.2, 70, 2))
-    left = (photo.width - W) // 2
-    top = (photo.height - H) // 2
-    img = photo.crop((left, top, left + W, top + H))
+    img = ImageOps.fit(photo, (W, H), Image.LANCZOS, centering=(.5, .5))
+    # Sharpen only luminance after the single final resize: preserve metallic nail colour,
+    # avoid repeated resampling, and keep the unchanged logo/footer outside this pass.
+    ycbcr = img.convert('YCbCr')
+    luminance, cb, cr = ycbcr.split()
+    luminance = luminance.filter(ImageFilter.UnsharpMask(radius=.9, percent=100, threshold=2))
+    img = Image.merge('YCbCr', (luminance, cb, cr)).convert('RGB')
     img.paste(logo, LOGO_BOX, logo)
     img.paste(word_keyline, WORD_POS, word_keyline)
     img.paste(word_big, WORD_POS, word_big)
