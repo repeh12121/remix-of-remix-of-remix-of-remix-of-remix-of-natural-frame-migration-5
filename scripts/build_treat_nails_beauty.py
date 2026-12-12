@@ -16,7 +16,7 @@ LABELS = [  # lines, centre, width, height, angle
     (('Suasana', 'Relaks'), (1935, 2010), 520, 210, 6),
 ]
 PRICE = ('Promo Mulai', '35.000')
-PRICE_AT = (1730, 2330)
+PRICE_AT = (1730, 2305)
 BROWN, CREAM, PAPER_TAG = (120, 60, 22), (253, 246, 232), (248, 240, 222)
 TF = os.environ.get('TREAT_FONTS', '/tmp/treat/fonts/')
 PHOTO = os.environ.get('TREAT_PHOTO', '/tmp/treat/photo-x3.png')

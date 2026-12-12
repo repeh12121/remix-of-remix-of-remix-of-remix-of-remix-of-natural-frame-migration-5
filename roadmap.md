@@ -71,3 +71,4 @@
 - [x] Nail Art 2: ganti foto kiriman baru, kualitas sama dengan Nail Art 4
 - [x] Nail Art 3: hapus dari halaman
 - [x] Unduhan di HP: lewat menu bagikan (Simpan Gambar) supaya masuk Galeri
+- [x] Treat Your Nails: desain promo nail (mulai 35.000) dengan frame Beauty tanpa kepang, teks dan gambar kualitas tinggi
