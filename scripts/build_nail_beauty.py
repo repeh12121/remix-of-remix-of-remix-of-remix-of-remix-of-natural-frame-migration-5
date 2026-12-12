@@ -26,19 +26,20 @@ if os.environ.get('NAIL_PAGES'):
     PAGES = [p for p in PAGES if p[1] in os.environ['NAIL_PAGES'].split(',')]
 READY = set(os.environ.get('NAIL_READY', '').split(','))
 CENTER = {'04': (.5, .62)}
-# Opening hours per page, set between the logo and the wordmark, clear of hands and nails,
+# Opening hours per page, set in the empty space beside the hands (never across the top),
 # in the wordmark's ink with the same white keyline (fonts under NAIL_FONTS).
 HOURS = {'04': ('We are open', '09.00\u201321.00')}
 FONTS = os.environ.get('NAIL_FONTS', '/tmp/nail4/fonts/')
 INK = (196, 24, 92)
+HOURS_AT = (455, 1150)
 
 def hours_layer(lines):
-    layer = Image.new('RGBA', (W, 520), (0, 0, 0, 0))
+    layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
-    f1 = ImageFont.truetype(FONTS + 'PlayfairDisplay-Italic.ttf', 128); f1.set_variation_by_axes([700])
-    f2 = ImageFont.truetype(FONTS + 'Nunito.ttf', 84); f2.set_variation_by_axes([900])
-    d.text((1075, 235), lines[0], font=f1, fill=INK, anchor='mm')
-    d.text((1075, 375), lines[1], font=f2, fill=INK, anchor='mm')
+    f1 = ImageFont.truetype(FONTS + 'PlayfairDisplay-Italic.ttf', 112); f1.set_variation_by_axes([700])
+    f2 = ImageFont.truetype(FONTS + 'Nunito.ttf', 76); f2.set_variation_by_axes([900])
+    d.text((HOURS_AT[0], HOURS_AT[1]), lines[0], font=f1, fill=INK, anchor='mm')
+    d.text((HOURS_AT[0], HOURS_AT[1] + 125), lines[1], font=f2, fill=INK, anchor='mm')
     key = layer.getchannel('A').point(lambda v: 255 if v > 40 else 0).filter(ImageFilter.MaxFilter(17)).filter(ImageFilter.GaussianBlur(1.5))
     white = Image.new('RGBA', layer.size, (255, 255, 255, 255)); white.putalpha(key)
     white.alpha_composite(layer)

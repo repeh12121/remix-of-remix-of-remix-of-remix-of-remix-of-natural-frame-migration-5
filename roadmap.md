@@ -65,3 +65,4 @@
 - [x] Nail Art 4: pakai foto tangan yang sudah dirapikan pemilik, apa adanya
 - [x] Nail Art 4: foto penuh satu frame seperti Nail Art 1-3 (bukan slide Nail Art 5)
 - [x] Nail Art 4: tulisan We are open 09.00–21.00 di area atas, tidak menutupi tangan/kuku
+- [x] Nail Art 4: pindahkan tulisan jam buka dari atas ke ruang kosong di samping
