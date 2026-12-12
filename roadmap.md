@@ -54,3 +54,6 @@
 - [x] Header nail art: pertahankan foto sebagai latar dan hanya redupkan, tanpa bidang pink pengganti
 - [x] Header nail art: foto full tanpa redup, header dibuat ulang (tulisan Beauty lebih besar dengan garis tepi putih) agar jelas
 - [x] Logo nail art tanpa border
+
+- [x] Nail Art 1 & 2: logo HD pemilik dipasang, foto asli dipakai ulang (slide 1 = FullSizeRender-3, slide 2 = FullSizeRender-2)
+- [x] Ikon situs (favicon) dibuat dari logo HD
