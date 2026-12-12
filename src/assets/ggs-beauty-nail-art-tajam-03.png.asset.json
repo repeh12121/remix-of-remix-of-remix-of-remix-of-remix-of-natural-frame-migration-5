@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "40df38bf-84d0-4a70-a0e4-2d4d4f7cd558",
-  "project_id": "af42bd82-f415-44fd-9e90-8a74138b1537",
-  "url": "/__l5e/assets-v1/40df38bf-84d0-4a70-a0e4-2d4d4f7cd558/ggs-beauty-nail-art-tajam-03.png",
-  "r2_key": "a/v1/af42bd82-f415-44fd-9e90-8a74138b1537/40df38bf-84d0-4a70-a0e4-2d4d4f7cd558/ggs-beauty-nail-art-tajam-03.png",
-  "original_filename": "ggs-beauty-nail-art-tajam-03.png",
-  "size": 7666898,
   "content_type": "image/png",
-  "created_at": "2026-12-12T14:13:44Z"
+  "created_at": "2026-12-12T14:13:44Z",
+  "original_filename": "ggs-beauty-nail-art-tajam-03.png",
+  "project_id": "989e461c-be57-41f1-a693-f616ce27ae8f",
+  "r2_key": "a/v1/989e461c-be57-41f1-a693-f616ce27ae8f/40df38bf-84d0-4a70-a0e4-2d4d4f7cd558/ggs-beauty-nail-art-tajam-03.png",
+  "size": 7666898,
+  "url": "/__l5e/assets-v1/40df38bf-84d0-4a70-a0e4-2d4d4f7cd558/ggs-beauty-nail-art-tajam-03.png",
+  "version": 1
 }
