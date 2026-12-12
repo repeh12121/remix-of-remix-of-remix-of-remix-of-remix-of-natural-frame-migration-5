@@ -13,6 +13,7 @@ import beauty from "@/assets/ggs-feed-81-libur-tengah.png.asset.json";
 import beautyBaru from "@/assets/ggs-beauty-libur-footer-polos.png.asset.json";
 import promo from "@/assets/ggs-promo-weekend-beauty-50-barber-potong-20.png.asset.json";
 import syarat from "@/assets/ggs-promo-weekend-syarat-reservasi-15.png.asset.json";
+import reminder from "@/assets/ggs-reminder-promo-minggu-13-desember.png.asset.json";
 import kolab from "@/assets/ggs-beauty-cowok-libur-kolaborasi.png.asset.json";
 import cowok from "@/assets/ggs-cowok-libur-latar-foto.png.asset.json";
 import dokumentasi from "@/assets/ggs-beauty-dokumentasi-lembut.png.asset.json";
@@ -41,6 +42,7 @@ export const Route = createFileRoute("/")({
 type Poster = { label: string; src: string; file: string; alt: string; video?: { poster: string } };
 
 const PROMO: Poster[] = [
+  { label: "Reminder Minggu", src: reminder.url, file: "ggs-reminder-promo-minggu-13-desember-HD.png", alt: "GGS Beauty dan GGS Barber, reminder promo weekend: besok Minggu, 13 Desember 2026, wajib reservasi, reservasi hari ini untuk treatment besok. Sudah reservasi promo berlaku, tanpa reservasi hanya diskon 15% dengan ketentuan dari admin" },
   { label: "Poster Promo", src: promo.url, file: "ggs-promo-weekend-diskon-50-HD.png", alt: "GGS Beauty dan GGS Barber: spesial weekend Sabtu & Minggu, Beauty all treatment diskon 50%, Barber potong rambut diskon 20% dan lainnya 50%, dari harga normal, 12 – 13 Desember 2026, booking sebelum penuh" },
   { label: "Syarat Promo", src: syarat.url, file: "ggs-promo-weekend-syarat-booking-h1-HD.png", alt: "GGS Beauty dan GGS Barber, syarat promo weekend 12 – 13 Desember 2026: wajib booking H-1, sehari sebelum treatment. Sudah booking H-1 promo berlaku, datang tanpa reservasi hanya diskon 15% dengan ketentuan dari admin" },
 ];
@@ -116,7 +118,7 @@ const selectClass =
   "w-full appearance-none rounded-xl border border-rose/25 bg-paper bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 8%22%3E%3Cpath d=%22M1 1l5 5 5-5%22 fill=%22none%22 stroke=%22%23b4536b%22 stroke-width=%221.6%22 stroke-linecap=%22round%22/%3E%3C/svg%3E')] bg-[length:12px] bg-[right_14px_center] bg-no-repeat py-2.5 pl-4 pr-10 text-sm font-semibold text-ink shadow-sm outline-none transition focus:border-rose";
 
 function Index() {
-  const [group, setGroup] = useState(6);
+  const [group, setGroup] = useState(0);
   const [slide, setSlide] = useState(0);
   const posters = GROUPS[group]?.posters ?? PROMO;
   const p = posters[slide] ?? posters[0];

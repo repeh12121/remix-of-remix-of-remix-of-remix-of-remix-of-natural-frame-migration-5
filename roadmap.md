@@ -30,3 +30,4 @@
 - [x] Contact Center gabungan Beauty x Barber, header dan footer sama dengan poster gabungan, dengan QR WhatsApp
 - [x] Revisi harga promo Beauty: bundling tidak promo, kuku asli polos & kaki 35.000, kuku asli motif dihapus, motif/motif sulit/aksesoris tidak diskon, treatment kutu + catok (anak 100.000 dari 175.000, dewasa 135.000 dari 200.000)
 - [x] Syarat promo: wajib reservasi H-1; tanpa reservasi hanya diskon 15% dengan ketentuan dari admin
+- [x] Poster reminder promo Minggu 13 Desember: wajib reservasi, tanpa reservasi diskon 15%; gaya sampul berbeda dari sampul promo

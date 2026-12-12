@@ -3,8 +3,8 @@ rose half, gold ribbon half, Book Now! medallion) are copied pixel for pixel fro
 only the middle is drawn here: title and one contact card per brand with a WhatsApp QR code.
 Inputs live outside the repo: BASE (the collab poster asset) and Google Fonts TTFs. Needs `pip install qrcode`."""
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-import numpy as np, qrcode, sys
-BASE, FONTS = '/tmp/cc/collab.png', '/tmp/cc/fonts/'
+import numpy as np, sys, os
+DIR = os.environ.get('COLLAB_DIR', '/tmp/cc/'); BASE, FONTS = DIR + 'collab.png', DIR + 'fonts/'   # scripts that exec this frame set COLLAB_DIR
 W, H, CX = 2160, 2880, 1080
 WINE, ROSE, BLUSH = (84, 16, 46), (194, 24, 91), (255, 214, 226)
 INK, GOLD, GL, PAPER, CARD = (22, 23, 22), (160, 121, 40), (232, 176, 70), (250, 242, 238), (255, 250, 246)
@@ -40,6 +40,7 @@ both = Image.fromarray(np.maximum(np.asarray(pm), np.asarray(gm)))
 shadow(img, both, (0, -10), 30, .4); shadow(img, med, (0, 12), 22, .45)
 img.paste(base, (0, 0), Image.fromarray(np.maximum(np.asarray(both), np.asarray(med))))
 # --- content --------------------------------------------------------------------------
+import qrcode
 d = ImageDraw.Draw(img)
 kf = F('dmsans', 46, 700); kw = d.textlength(KICKER, font=kf)
 d.rounded_rectangle((CX - kw / 2 - 62, 598, CX + kw / 2 + 62, 694), radius=48, fill=INK); d.text((CX, 646), KICKER, font=kf, fill=BLUSH, anchor='mm')
