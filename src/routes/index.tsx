@@ -21,6 +21,7 @@ import majalah2 from "@/assets/ggs-beauty-majalah-lembut-02-hair.png.asset.json"
 import majalah3 from "@/assets/ggs-beauty-majalah-lembut-03-pedicure-massage.png.asset.json";
 import majalah4 from "@/assets/ggs-beauty-majalah-lembut-04-suasana-salon.png.asset.json";
 import videoMajalah from "@/assets/ggs-beauty-hari-ini-grid.mp4.asset.json";
+import contactCenter from "@/assets/ggs-contact-center-beauty-barber.png.asset.json";
 import { PakemCowok } from "@/components/pakem-cowok";
 
 export const Route = createFileRoute("/")({
@@ -75,6 +76,10 @@ const CEWEK_TERBARU: Poster[] = [
   { label: "Dokumentasi Hari Ini", src: dokumentasi.url, file: "ggs-beauty-dokumentasi-hari-ini-HD.png", alt: "Hari Ini di GGS Beauty, Sabtu, 12 Desember 2026: header dan footer GGS Beauty dengan enam foto dokumentasi salon tanpa bingkai, nail, hair treatment, hair styling, pedicure, massage, dan ruang tunggu" },
 ];
 
+const CONTACT: Poster[] = [
+  { label: "Contact Center", src: contactCenter.url, file: "ggs-contact-center-beauty-barber-HD.png", alt: "Contact Center GGS Beauty dan GGS Barber: kode QR WhatsApp, GGS Beauty WA 0823-4277-7723 Instagram @ggsbeauty.hair.co, GGS Barber WA 0813-3335-9200 Instagram @hairstudio.ggs.grt" },
+];
+
 const GROUPS = [
   { label: "Promo Bersama", posters: PROMO },
   { label: "Harga Beauty", posters: HARGA_BEAUTY },
@@ -82,6 +87,7 @@ const GROUPS = [
   { label: "Hari Ini Libur", posters: LIBUR },
   { label: "Pakem Cowok", posters: [] },
   { label: "Cewek Terbaru", posters: CEWEK_TERBARU },
+  { label: "Contact Center", posters: CONTACT },
 ];
 
 async function download(src: string, file: string) {
@@ -110,7 +116,7 @@ const selectClass =
   "w-full appearance-none rounded-xl border border-rose/25 bg-paper bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 8%22%3E%3Cpath d=%22M1 1l5 5 5-5%22 fill=%22none%22 stroke=%22%23b4536b%22 stroke-width=%221.6%22 stroke-linecap=%22round%22/%3E%3C/svg%3E')] bg-[length:12px] bg-[right_14px_center] bg-no-repeat py-2.5 pl-4 pr-10 text-sm font-semibold text-ink shadow-sm outline-none transition focus:border-rose";
 
 function Index() {
-  const [group, setGroup] = useState(5);
+  const [group, setGroup] = useState(6);
   const [slide, setSlide] = useState(0);
   const posters = GROUPS[group]?.posters ?? PROMO;
   const p = posters[slide] ?? posters[0];
