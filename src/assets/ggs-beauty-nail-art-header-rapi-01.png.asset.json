@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "0a0db07b-fd53-4bf1-98cb-bb7371b42d5d",
-  "project_id": "0118bfcc-7ef3-4a02-9173-ab981f4c3779",
-  "url": "/__l5e/assets-v1/0a0db07b-fd53-4bf1-98cb-bb7371b42d5d/ggs-beauty-nail-art-header-rapi-01.png",
-  "r2_key": "a/v1/0118bfcc-7ef3-4a02-9173-ab981f4c3779/0a0db07b-fd53-4bf1-98cb-bb7371b42d5d/ggs-beauty-nail-art-header-rapi-01.png",
-  "original_filename": "ggs-beauty-nail-art-header-rapi-01.png",
-  "size": 5922546,
   "content_type": "image/png",
-  "created_at": "2026-12-12T13:48:00Z"
+  "created_at": "2026-12-12T13:48:00Z",
+  "original_filename": "ggs-beauty-nail-art-header-rapi-01.png",
+  "project_id": "af42bd82-f415-44fd-9e90-8a74138b1537",
+  "r2_key": "a/v1/af42bd82-f415-44fd-9e90-8a74138b1537/0a0db07b-fd53-4bf1-98cb-bb7371b42d5d/ggs-beauty-nail-art-header-rapi-01.png",
+  "size": 5922546,
+  "url": "/__l5e/assets-v1/0a0db07b-fd53-4bf1-98cb-bb7371b42d5d/ggs-beauty-nail-art-header-rapi-01.png",
+  "version": 1
 }
