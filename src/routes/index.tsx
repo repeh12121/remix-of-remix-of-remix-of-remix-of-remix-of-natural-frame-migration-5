@@ -1,23 +1,145 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import harga1 from "@/assets/ggs-harga-promo-bersama-1-nail.png.asset.json";
+import harga2 from "@/assets/ggs-harga-promo-bersama-2-hair.png.asset.json";
+import harga3 from "@/assets/ggs-harga-promo-bersama-3-colour.png.asset.json";
+import harga4 from "@/assets/ggs-harga-promo-bersama-4-treatment.png.asset.json";
+import harga5 from "@/assets/ggs-harga-promo-bersama-5-massage.png.asset.json";
+import harga6 from "@/assets/ggs-harga-promo-bersama-6-body.png.asset.json";
+import harga7 from "@/assets/ggs-harga-promo-bersama-7-paket-anak.png.asset.json";
+import hargaCowok1 from "@/assets/ggs-harga-promo-cowok-1-hair-cut-20.png.asset.json";
+import hargaCowok2 from "@/assets/ggs-harga-promo-cowok-2-paket-20.png.asset.json";
+import beauty from "@/assets/ggs-feed-81-libur-tengah.png.asset.json";
+import beautyBaru from "@/assets/ggs-beauty-libur-footer-polos.png.asset.json";
+import promo from "@/assets/ggs-promo-weekend-beauty-50-barber-potong-20.png.asset.json";
+import syarat from "@/assets/ggs-promo-weekend-syarat-foto-kuku-pijat.png.asset.json";
+import kolab from "@/assets/ggs-beauty-cowok-libur-kolaborasi.png.asset.json";
+import cowok from "@/assets/ggs-cowok-libur-latar-foto.png.asset.json";
+import { PakemCowok } from "@/components/pakem-cowok";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "GGS — Poster Promo & Libur" },
+      { name: "description", content: "Poster libur GGS Beauty dan GGS Cowok, buka kembali Sabtu, 12 Desember 2026." },
+      { property: "og:title", content: "GGS — Poster Promo & Libur" },
+      { property: "og:description", content: "Buka kembali Sabtu, 12 Desember 2026." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+type Poster = { label: string; src: string; file: string; alt: string };
+
+const PROMO: Poster[] = [
+  { label: "Poster Promo", src: promo.url, file: "ggs-promo-weekend-diskon-50-HD.png", alt: "GGS Beauty dan GGS Barber: spesial weekend Sabtu & Minggu, Beauty all treatment diskon 50%, Barber potong rambut diskon 20% dan lainnya 50%, dari harga normal, 12 – 13 Desember 2026, booking sebelum penuh" },
+  { label: "Syarat Promo", src: syarat.url, file: "ggs-promo-weekend-syarat-booking-h1-HD.png", alt: "GGS Beauty dan GGS Barber, syarat promo weekend 12 – 13 Desember 2026: wajib booking H-1, sehari sebelum treatment. Sudah booking H-1 promo berlaku, baru booking di lokasi promo tidak berlaku" },
+];
+
+const HARGA_BEAUTY: Poster[] = [
+  { label: "Nail", src: harga1.url, file: "ggs-beauty-harga-promo-1-nail-HD.png", alt: "GGS Beauty harga promo weekend 12 – 13 Desember 2026, Nail: harga normal dicoret dan harga diskon 50%" },
+  { label: "Hair", src: harga2.url, file: "ggs-beauty-harga-promo-2-hair-HD.png", alt: "GGS Beauty harga promo weekend 12 – 13 Desember 2026, Hair: harga normal dicoret dan harga diskon 50%" },
+  { label: "Colour", src: harga3.url, file: "ggs-beauty-harga-promo-3-colour-HD.png", alt: "GGS Beauty harga promo weekend 12 – 13 Desember 2026, Colour: harga normal dicoret dan harga diskon 50%" },
+  { label: "Treatment", src: harga4.url, file: "ggs-beauty-harga-promo-4-treatment-HD.png", alt: "GGS Beauty harga promo weekend 12 – 13 Desember 2026, Treatment: harga normal dicoret dan harga diskon 50%" },
+  { label: "Massage", src: harga5.url, file: "ggs-beauty-harga-promo-5-massage-HD.png", alt: "GGS Beauty harga promo weekend 12 – 13 Desember 2026, Massage: harga normal dicoret dan harga diskon 50%" },
+  { label: "Body", src: harga6.url, file: "ggs-beauty-harga-promo-6-body-HD.png", alt: "GGS Beauty harga promo weekend 12 – 13 Desember 2026, Body: harga normal dicoret dan harga diskon 50%" },
+  { label: "Paket & Anak", src: harga7.url, file: "ggs-beauty-harga-promo-7-paket-anak-HD.png", alt: "GGS Beauty harga promo weekend 12 – 13 Desember 2026, Paket & Anak: harga normal dicoret dan harga diskon 50%" },
+];
+
+const HARGA_COWOK: Poster[] = [
+  { label: "Hair Cut & Addition", src: hargaCowok1.url, file: "ggs-cowok-harga-promo-1-hair-cut-addition-HD.png", alt: "GGS Barber harga promo weekend 12 – 13 Desember 2026, Hair Cut diskon 20% dan Addition diskon 50%, harga normal dicoret" },
+  { label: "Styling & Paket", src: hargaCowok2.url, file: "ggs-cowok-harga-promo-2-styling-paket-HD.png", alt: "GGS Barber harga promo weekend 12 – 13 Desember 2026, Hair Styling diskon 50% dan Paket Ekonomis diskon 20%, harga normal dicoret" },
+];
+
+const LIBUR: Poster[] = [
+  { label: "Cewek: Bingkai Kepang", src: beauty.url, file: "ggs-beauty-libur-hari-ini-HD.png", alt: "GGS Beauty: Hari Ini Libur dalam bingkai kepang pink, besok buka kembali Sabtu, 12 Desember 2026" },
+  { label: "Cewek: Identitas Baru", src: beautyBaru.url, file: "ggs-beauty-libur-identitas-HD.png", alt: "GGS Beauty Salon & Spa: Hari Ini Libur dengan header dan footer pink, besok buka kembali Sabtu, 12 Desember 2026" },
+  { label: "Bersama", src: kolab.url, file: "ggs-beauty-cowok-libur-kolaborasi-HD.png", alt: "Poster kolaborasi GGS Beauty dan GGS Barber: Hari Ini Libur, besok buka kembali Sabtu, 12 Desember 2026" },
+  { label: "Cowok", src: cowok.url, file: "ggs-cowok-libur-hari-ini-HD.png", alt: "GGS Barber Hairstudio: Hari Ini Libur, besok buka kembali Sabtu, 12 Desember 2026" },
+];
+
+const GROUPS = [
+  { label: "Promo Bersama", posters: PROMO },
+  { label: "Harga Beauty", posters: HARGA_BEAUTY },
+  { label: "Harga Cowok", posters: HARGA_COWOK },
+  { label: "Hari Ini Libur", posters: LIBUR },
+  { label: "Pakem Cowok", posters: [] },
+];
+
+async function download(src: string, file: string) {
+  // Inside the editor preview (an iframe) browsers often block downloads: open the HD file in a new tab instead.
+  if (window.self !== window.top) {
+    window.open(src, "_blank", "noopener");
+    return;
+  }
+  try {
+    const res = await fetch(src);
+    if (!res.ok) throw new Error(String(res.status));
+    const url = URL.createObjectURL(await res.blob());
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = file;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  } catch {
+    window.open(src, "_blank", "noopener");
+  }
+}
+
+const selectClass =
+  "w-full appearance-none rounded-xl border border-rose/25 bg-paper bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 8%22%3E%3Cpath d=%22M1 1l5 5 5-5%22 fill=%22none%22 stroke=%22%23b4536b%22 stroke-width=%221.6%22 stroke-linecap=%22round%22/%3E%3C/svg%3E')] bg-[length:12px] bg-[right_14px_center] bg-no-repeat py-2.5 pl-4 pr-10 text-sm font-semibold text-ink shadow-sm outline-none transition focus:border-rose";
+
 function Index() {
+  const [group, setGroup] = useState(4);
+  const [slide, setSlide] = useState(0);
+  const posters = GROUPS[group]?.posters ?? PROMO;
+  const p = posters[slide] ?? posters[0];
+  const isPakem = group === 4;
+  if (!p && !isPakem) return null;
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="flex min-h-screen flex-col items-center gap-4 bg-background p-4 py-6">
+      <div className="flex w-full max-w-[540px] flex-col gap-2 sm:flex-row">
+        <label className="flex-1">
+          <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-ink/50">Jenis poster</span>
+          <select
+            aria-label="Jenis poster"
+            value={group}
+            onChange={(e) => { setGroup(Number(e.target.value)); setSlide(0); }}
+            className={selectClass}
+          >
+            {GROUPS.map((g, i) => (
+              <option key={g.label} value={i}>{g.label}</option>
+            ))}
+          </select>
+        </label>
+        {!isPakem && <label className="flex-1">
+          <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-ink/50">Slide</span>
+          <select
+            aria-label="Slide"
+            value={slide}
+            onChange={(e) => setSlide(Number(e.target.value))}
+            className={selectClass}
+          >
+            {posters.map((x, i) => (
+              <option key={x.label} value={i}>{x.label}</option>
+            ))}
+          </select>
+        </label>}
+      </div>
+      {isPakem ? <PakemCowok /> : p && <section className="flex w-full max-w-[540px] flex-col items-center gap-4">
+        <img key={p.src} src={p.src} alt={p.alt} fetchPriority="high" className="aspect-[3/4] w-full shadow-poster" />
+        <button
+          type="button"
+          onClick={() => download(p.src, p.file)}
+          className="rounded-full bg-rose px-7 py-3 font-semibold text-paper shadow-poster transition hover:opacity-90"
+        >
+          Download PNG {p.label} (2160 × 2880, HD)
+        </button>
+      </section>}
+    </main>
   );
 }

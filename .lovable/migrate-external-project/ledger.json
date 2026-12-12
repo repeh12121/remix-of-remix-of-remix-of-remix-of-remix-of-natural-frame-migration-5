@@ -1,0 +1,58 @@
+[
+  {
+    "capability": "code",
+    "source": "github: tionmarketing-jpg/remix-of-remix-of-remix-of-remix-of-natural-frame-preview-4 (same TanStack Start template revision)",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "poster images (30 CDN assets)",
+    "source": "src/assets/*.asset.json pointing at the source project's asset storage",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "schema",
+    "source": "none detected",
+    "outcome": "not_applicable",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "records",
+    "source": "none detected",
+    "outcome": "not_applicable",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "auth identities and authorization",
+    "source": "none detected",
+    "outcome": "not_applicable",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "external providers, public endpoints, webhooks, schedules, secrets",
+    "source": "none detected (only Google Fonts link)",
+    "outcome": "not_applicable",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "cutover",
+    "source": "source project published URL unknown",
+    "outcome": "user_action",
+    "status": "pending",
+    "next_action": "user publishes this project when ready"
+  },
+  {
+    "capability": "verification",
+    "source": "",
+    "outcome": "verify",
+    "status": "verified",
+    "next_action": ""
+  }
+]
