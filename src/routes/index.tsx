@@ -15,11 +15,11 @@ import promo from "@/assets/ggs-promo-weekend-beauty-50-barber-potong-20.png.ass
 import syarat from "@/assets/ggs-promo-weekend-syarat-foto-kuku-pijat.png.asset.json";
 import kolab from "@/assets/ggs-beauty-cowok-libur-kolaborasi.png.asset.json";
 import cowok from "@/assets/ggs-cowok-libur-latar-foto.png.asset.json";
-import dokumentasi from "@/assets/ggs-beauty-dokumentasi-header-footer.png.asset.json";
-import majalah1 from "@/assets/ggs-beauty-majalah-01-nail.png.asset.json";
-import majalah2 from "@/assets/ggs-beauty-majalah-02-hair.png.asset.json";
-import majalah3 from "@/assets/ggs-beauty-majalah-03-pedicure-massage.png.asset.json";
-import majalah4 from "@/assets/ggs-beauty-majalah-04-suasana-salon.png.asset.json";
+import dokumentasi from "@/assets/ggs-beauty-dokumentasi-cerah.png.asset.json";
+import majalah1 from "@/assets/ggs-beauty-majalah-cerah-01-nail.png.asset.json";
+import majalah2 from "@/assets/ggs-beauty-majalah-cerah-02-hair.png.asset.json";
+import majalah3 from "@/assets/ggs-beauty-majalah-cerah-03-pedicure-massage.png.asset.json";
+import majalah4 from "@/assets/ggs-beauty-majalah-cerah-04-suasana-salon.png.asset.json";
 import { PakemCowok } from "@/components/pakem-cowok";
 
 export const Route = createFileRoute("/")({

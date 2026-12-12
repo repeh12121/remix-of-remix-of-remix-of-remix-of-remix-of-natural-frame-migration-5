@@ -5,9 +5,9 @@ Inputs live outside the repo: the owner's uploads, the existing Beauty poster an
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 import numpy as np, sys
 
-UP = '/mnt/user-uploads/projects/4813461d-e5ba-4f37-921b-1516d8fb1755/'
-BASE = '/tmp/assets/ggs-beauty-libur-footer-polos.png'   # header and footer are lifted from here, unchanged
-FONTS, G = '/tmp/gen/fonts/', '/tmp/gen/'
+UP = '/tmp/edit/bl/'                        # photos after scripts/beauty_light.py
+BASE = '/tmp/edit/src/ggs-beauty-libur-footer-polos.png'   # header and footer are lifted from here, unchanged
+FONTS, G = '/tmp/edit/fonts/', '/tmp/edit/'
 W, H, CX = 2160, 2880, 1080
 K = W / 1050
 WINE, ROSE, PAPER, BLUSH = (84, 16, 46), (194, 24, 91), (253, 240, 243), (255, 214, 226)
@@ -17,8 +17,8 @@ HEAD = 500                                   # header rows taken from BASE
 FY0, FR = round(1253.5 * K) + 20, 54         # footer scallop line and radius, as in build_libur_beauty.py
 # (file, label, horizontal focus 0..1, vertical focus 0..1), top row then bottom row
 PHOTOS = [
-    ('IMG_5084.jpeg', 'Nail', .45, .55), ('IMG_5080.webp', 'Hair Treatment', .62, .5), ('IMG_5081.webp', 'Hair Styling', .5, .5),
-    ('IMG_5089.webp', 'Pedicure', .38, .35), ('IMG_5090.webp', 'Massage', .58, .1), ('IMG_5091.webp', 'Ruang Tunggu', .62, .8),
+    ('IMG_5084.png', 'Nail', .45, .55), ('IMG_5080.png', 'Hair Treatment', .62, .5), ('IMG_5081.png', 'Hair Styling', .5, .5),
+    ('IMG_5089.png', 'Pedicure', .38, .35), ('IMG_5090.png', 'Massage', .58, .1), ('IMG_5091.png', 'Ruang Tunggu', .62, .8),
 ]
 GAP = 8
 PT, PB = 430, FY0 + 30                       # photo area: starts under the header fade, ends under the scallops
@@ -50,7 +50,6 @@ for i, (f, label, fx, fy) in enumerate(PHOTOS):
     ph = ph.resize((round(ph.width * k), round(ph.height * k)), Image.LANCZOS)
     ox = round((ph.width - w) * fx); oy = round((ph.height - h) * fy)
     ph = ph.crop((ox, oy, ox + w, oy + h)).filter(ImageFilter.UnsharpMask(2, 60, 2))
-    ph = ImageEnhance.Color(ImageEnhance.Brightness(ph).enhance(1.05)).enhance(1.06)
     img.paste(ph, (x0, y0)); cells.append((x0, y0, x1, y1, label))
 
 # --- header from BASE, melting into the photos through a blush veil (as on the existing poster) ---

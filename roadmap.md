@@ -22,3 +22,4 @@
 - [x] Cewek Terbaru: video dokumentasi salon dari foto asli (header dan footer cewek tetap), termasuk 2 foto tambahan
 - [x] Cewek Terbaru: video diubah ke gaya majalah, halaman bergeser seperti carousel
 - [x] Cewek Terbaru: slide PNG gaya majalah (HD) dari foto dokumentasi
+- [x] Cewek Terbaru: foto hair styling baru masuk halaman Hair; semua foto dicerahkan gaya beauty light (slide, poster, video)
