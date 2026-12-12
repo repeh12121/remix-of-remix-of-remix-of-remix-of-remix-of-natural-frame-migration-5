@@ -1,10 +1,16 @@
 """GGS Beauty price list (from the owner's GGS-Price-List.pdf), GGS Cowok price list (from the owner's GGS.png, written out
 in full rupiah so halves like 12.500 stay exact) and the weekend promo rule: 50% off every normal price, except the GGS Cowok
-sections in DISKON_COWOK (everything that includes a haircut), which get 20% off."""
+sections in DISKON_COWOK (everything that includes a haircut), which get 20% off. GGS Beauty exceptions: sections in DISKON_BEAUTY
+(0 = not in the promo), rows in TANPA_DISKON (normal price only) and rows in HARGA_KHUSUS (a promo price the owner set by hand)."""
 import re
 
 DISKON = 0.5
 DISKON_COWOK = {'Hair Cut': 0.2, 'Paket Ekonomis': 0.2}      # GGS Cowok section title -> discount; other sections use DISKON
+
+DISKON_BEAUTY = {'Bundling Package': 0}                      # GGS Beauty section title -> discount; 0 means normal price only
+TANPA_DISKON = {'Motif', 'Motif sulit', 'Tambah aksesoris'}  # rows that stay at the normal price
+HARGA_KHUSUS = {'Kuku asli polos/glitter': '35.000', 'Kuku asli kaki': '35.000',     # row -> promo price set by the owner
+                'Treatment kutu anak (1-5 th) + catok': '100.000', 'Treatment kutu dewasa + catok': '135.000'}
 
 def rupiah(n):
     return f'{n:,}'.replace(',', '.')
@@ -18,10 +24,15 @@ def harga_promo(normal, diskon=DISKON):
         return rupiah(round(int(t.replace('.', '')) * (1 - diskon)))
     return re.sub(r'(\d[\d.]*)(K)?', half, normal)
 
+def promo_baris(name, normal, diskon=DISKON):
+    """Promo price of one row, or None when the row is sold at the normal price."""
+    if not diskon or name in TANPA_DISKON: return None
+    return HARGA_KHUSUS.get(name) or harga_promo(normal, diskon)
+
 # (tab label, [(section title, [(treatment, normal price)])])
 SLIDES = [
     ('Nail', [('Nail Art & Design', [
-        ('Press On Nail', '50.000 - 100.000'), ('Kuku asli polos/glitter', '50.000'), ('Kuku asli motif', '60.000'),
+        ('Press On Nail', '50.000 - 100.000'), ('Kuku asli polos/glitter', '50.000'),
         ('Kuku asli cat eye', '100.000'), ('Kuku asli full cat eye + chrome', '150.000'), ('Fake nail', '100.000'),
         ('Motif', '5.000 - 10.000'), ('Kuku palsu full cat eye + chrome', '250.000'), ('Motif sulit', '10.000 - 15.000'),
         ('Kuku asli kaki', '50.000'), ('Tambah aksesoris', '2.000 - 3.000'), ('Tambah nail 1 jari', '10.000'),
@@ -38,7 +49,7 @@ SLIDES = [
         ('Creambath', [('Creambath cultusia', '80.000'), ('Creambath CBD', '120.000'), ('Creambath makarizo', '120.000'),
                        ('Creambath L’Oréal', '150.000'), ('Creambath L’Oréal warna', '175.000')])]),
     ('Treatment', [
-        ('Hair Treatment', [('Treatment ketombe', '120.000'), ('Treatment kutu anak (1-5 th)', '120.000'), ('Treatment kutu dewasa', '175.000'),
+        ('Hair Treatment', [('Treatment ketombe', '120.000'), ('Treatment kutu anak (1-5 th) + catok', '175.000'), ('Treatment kutu dewasa + catok', '200.000'),
                             ('Treatment rambut bercabang', '100.000'), ('Masker', '60.000')]),
         ('Keratin Treatment', [('Pendek (tipis - tebal)', '550.000'), ('Sedang (tipis - tebal)', '650.000 - 700.000'), ('Panjang', '600.000 - 800.000')]),
         ('Keratin Smoothing', [('Pendek', '350.000'), ('Sedang', '450.000 - 550.000'), ('Panjang', '600.000 - 800.000')]),

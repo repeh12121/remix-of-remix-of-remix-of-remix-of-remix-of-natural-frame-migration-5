@@ -1,5 +1,5 @@
 """Run: python3 scripts/test_harga_promo.py  — weekend promo rule: every treatment is 50% off the normal price, except GGS Cowok haircuts and haircut packages: 20% off."""
-from harga_promo import harga_promo, SLIDES, SLIDES_COWOK, DISKON, DISKON_COWOK
+from harga_promo import harga_promo, promo_baris, SLIDES, SLIDES_COWOK, DISKON, DISKON_COWOK, DISKON_BEAUTY
 
 def test_single_price_is_halved():
     assert harga_promo('50.000') == '25.000'
@@ -14,7 +14,38 @@ def test_start_price_in_k():
     assert harga_promo('Start 100K') == 'Start 50K'
 
 def test_price_list_is_complete():
-    assert sum(len(rows) for _, secs in SLIDES for _, rows in secs) == 87
+    assert sum(len(rows) for _, secs in SLIDES for _, rows in secs) == 86
+
+def beauty_promo(name):
+    for _, secs in SLIDES:
+        for title, rows in secs:
+            for r in rows:
+                if r[0] == name: return r[1], promo_baris(r[0], r[1], DISKON_BEAUTY.get(title, DISKON))
+    raise KeyError(name)
+
+def test_beauty_bundling_is_not_in_the_promo():
+    for _, secs in SLIDES:
+        for title, rows in secs:
+            if title == 'Bundling Package':
+                assert len(rows) == 8 and all(promo_baris(r[0], r[1], DISKON_BEAUTY.get(title, DISKON)) is None for r in rows)
+
+def test_beauty_plain_nails_are_35000():
+    assert beauty_promo('Kuku asli polos/glitter') == ('50.000', '35.000')
+    assert beauty_promo('Kuku asli kaki') == ('50.000', '35.000')
+
+def test_beauty_kuku_asli_motif_is_removed():
+    assert all(r[0] != 'Kuku asli motif' for _, secs in SLIDES for _, rows in secs for r in rows)
+
+def test_beauty_motif_and_accessories_have_no_discount():
+    for n in ('Motif', 'Motif sulit', 'Tambah aksesoris'): assert beauty_promo(n)[1] is None
+
+def test_beauty_lice_treatment_with_catok():
+    assert beauty_promo('Treatment kutu anak (1-5 th) + catok') == ('175.000', '100.000')
+    assert beauty_promo('Treatment kutu dewasa + catok') == ('200.000', '135.000')
+
+def test_beauty_other_rows_stay_50_percent_off():
+    assert beauty_promo('Kuku asli cat eye') == ('100.000', '50.000')
+    assert beauty_promo('Masker') == ('60.000', '30.000')
 
 def cowok_promo(name):
     for _, secs in SLIDES_COWOK:
