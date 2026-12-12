@@ -1,4 +1,4 @@
-"""Beauty-light pass for the owner's salon photos: crops the black video bars, then brightens, evens the indoor
+"""Beauty-light pass for the owner's salon photos: crops the black video bars, then gently brightens (kept close to the original exposure: the owner found a stronger lift too bright), evens the indoor
 colour cast, softens skin texture with an edge-preserving filter and adds a soft glow. Deterministic (no AI), so
 faces stay exactly as photographed. Usage: beauty_light.py SRC_DIR OUT_DIR; the poster/video scripts read OUT_DIR."""
 from PIL import Image, ImageFilter
@@ -16,16 +16,16 @@ def beauty_light(im):
     x = np.asarray(im.convert('RGB'), np.float32) / 255
     mean = x.reshape(-1, 3).mean(0); x = x * (1 + .45 * (mean.mean() / mean - 1))            # ease the yellow cast
     lum = x @ np.array([.299, .587, .114], np.float32)
-    x = x * min(1.3, .98 / max(np.percentile(lum, 99.5), .5))                                  # exposure
-    x = np.clip(x, 0, 1) ** .82                                                                # lift midtones and shadows
+    x = x * min(1.1, .96 / max(np.percentile(lum, 99.5), .5))                                  # exposure
+    x = np.clip(x, 0, 1) ** .93                                                                # lift midtones and shadows
     lum = x @ np.array([.299, .587, .114], np.float32); r = max(5, im.width // 90)
-    x = x + (.55 * (guided(lum, r, .004) - lum))[..., None]                                    # soften skin texture
+    x = x + (.4 * (guided(lum, r, .004) - lum))[..., None]                                    # soften skin texture
     x = np.clip(x, 0, 1); x = .5 + (x - .5) * 1.06                                             # a little contrast back
     lum = (x @ np.array([.299, .587, .114], np.float32))[..., None]; x = lum + (x - lum) * 1.1 # colour
     x = np.clip(x * np.array([1.015, 1.0, 1.01], np.float32), 0, 1)                            # faint rosy tint
     im2 = Image.fromarray((x * 255).astype(np.uint8))
     g = np.asarray(im2.filter(ImageFilter.GaussianBlur(im.width / 28)), np.float32) / 255
-    x = 1 - (1 - x) * (1 - .16 * g)                                                            # soft glow (screen)
+    x = 1 - (1 - x) * (1 - .05 * g)                                                            # soft glow (screen)
     return Image.fromarray((np.clip(x, 0, 1) * 255).astype(np.uint8))
 os.makedirs(OUT, exist_ok=True)
 for f in sorted(glob.glob(SRC + '/*')):

@@ -15,11 +15,12 @@ import promo from "@/assets/ggs-promo-weekend-beauty-50-barber-potong-20.png.ass
 import syarat from "@/assets/ggs-promo-weekend-syarat-foto-kuku-pijat.png.asset.json";
 import kolab from "@/assets/ggs-beauty-cowok-libur-kolaborasi.png.asset.json";
 import cowok from "@/assets/ggs-cowok-libur-latar-foto.png.asset.json";
-import dokumentasi from "@/assets/ggs-beauty-dokumentasi-cerah.png.asset.json";
-import majalah1 from "@/assets/ggs-beauty-majalah-cerah-01-nail.png.asset.json";
-import majalah2 from "@/assets/ggs-beauty-majalah-cerah-02-hair.png.asset.json";
-import majalah3 from "@/assets/ggs-beauty-majalah-cerah-03-pedicure-massage.png.asset.json";
-import majalah4 from "@/assets/ggs-beauty-majalah-cerah-04-suasana-salon.png.asset.json";
+import dokumentasi from "@/assets/ggs-beauty-dokumentasi-lembut.png.asset.json";
+import majalah1 from "@/assets/ggs-beauty-majalah-lembut-01-nail.png.asset.json";
+import majalah2 from "@/assets/ggs-beauty-majalah-lembut-02-hair.png.asset.json";
+import majalah3 from "@/assets/ggs-beauty-majalah-lembut-03-pedicure-massage.png.asset.json";
+import majalah4 from "@/assets/ggs-beauty-majalah-lembut-04-suasana-salon.png.asset.json";
+import videoMajalah from "@/assets/ggs-beauty-hari-ini-semua-foto.mp4.asset.json";
 import { PakemCowok } from "@/components/pakem-cowok";
 
 export const Route = createFileRoute("/")({
@@ -36,7 +37,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-type Poster = { label: string; src: string; file: string; alt: string };
+type Poster = { label: string; src: string; file: string; alt: string; video?: { poster: string } };
 
 const PROMO: Poster[] = [
   { label: "Poster Promo", src: promo.url, file: "ggs-promo-weekend-diskon-50-HD.png", alt: "GGS Beauty dan GGS Barber: spesial weekend Sabtu & Minggu, Beauty all treatment diskon 50%, Barber potong rambut diskon 20% dan lainnya 50%, dari harga normal, 12 – 13 Desember 2026, booking sebelum penuh" },
@@ -66,6 +67,7 @@ const LIBUR: Poster[] = [
 ];
 
 const CEWEK_TERBARU: Poster[] = [
+  { label: "Video Semua Foto", src: videoMajalah.url, file: "ggs-beauty-hari-ini-semua-foto.mp4", alt: "Video Hari Ini di GGS Beauty: sebelas foto dokumentasi salon bergantian satu per satu seperti carousel dan berulang, dengan header dan footer GGS Beauty", video: { poster: dokumentasi.url } },
   { label: "Majalah 1: Nail", src: majalah1.url, file: "ggs-beauty-majalah-1-nail-HD.png", alt: "GGS Beauty gaya majalah, halaman 01 Nail: tiga foto dokumentasi layanan nail di salon, dengan header dan footer GGS Beauty" },
   { label: "Majalah 2: Hair", src: majalah2.url, file: "ggs-beauty-majalah-2-hair-HD.png", alt: "GGS Beauty gaya majalah, halaman 02 Hair: foto dokumentasi hair treatment dan hair styling, dengan header dan footer GGS Beauty" },
   { label: "Majalah 3: Pedicure & Massage", src: majalah3.url, file: "ggs-beauty-majalah-3-pedicure-massage-HD.png", alt: "GGS Beauty gaya majalah, halaman 03 Pedicure & Massage: foto dokumentasi pedicure dan massage, dengan header dan footer GGS Beauty" },
@@ -145,13 +147,17 @@ function Index() {
         </label>}
       </div>
       {isPakem ? <PakemCowok /> : p && <section className="flex w-full max-w-[540px] flex-col items-center gap-4">
-        <img key={p.src} src={p.src} alt={p.alt} fetchPriority="high" className="aspect-[3/4] w-full shadow-poster" />
+        {p.video ? (
+          <video key={p.src} src={p.src} poster={p.video.poster} aria-label={p.alt} controls loop playsInline preload="metadata" className="aspect-[3/4] w-full bg-paper shadow-poster" />
+        ) : (
+          <img key={p.src} src={p.src} alt={p.alt} fetchPriority="high" className="aspect-[3/4] w-full shadow-poster" />
+        )}
         <button
           type="button"
           onClick={() => download(p.src, p.file)}
           className="rounded-full bg-rose px-7 py-3 font-semibold text-paper shadow-poster transition hover:opacity-90"
         >
-          Download PNG {p.label} (2160 × 2880, HD)
+          {p.video ? `Download ${p.label} (MP4)` : `Download PNG ${p.label} (2160 × 2880, HD)`}
         </button>
       </section>}
     </main>
