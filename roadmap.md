@@ -67,3 +67,6 @@
 - [x] Nail Art 4: tulisan We are open 09.00–21.00 di area atas, tidak menutupi tangan/kuku
 - [x] Nail Art 4: pindahkan tulisan jam buka dari atas ke ruang kosong di samping
 - [x] Nail Art 4: naikkan ketajaman foto (pembesaran detail) dan tulisan Beauty agar tidak pecah saat diunduh
+- [x] Nail Art 1: ganti foto kiriman baru, kualitas sama dengan Nail Art 4
+- [x] Nail Art 2: ganti foto kiriman baru, kualitas sama dengan Nail Art 4
+- [x] Nail Art 3: hapus dari halaman
