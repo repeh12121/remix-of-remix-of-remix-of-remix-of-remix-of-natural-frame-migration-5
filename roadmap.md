@@ -45,3 +45,4 @@
 - [x] Ubah Story Reservasi menjadi latar foto menyatu tanpa kartu terpisah; rapikan header dan footer.
 
 - [x] Turunkan bentuk footer story dan perhalus bayangan warna
+- [x] Dua slide nail art dari foto terbaru dengan frame Beauty tanpa kepang, beauty light dan detail warna jelas
