@@ -115,6 +115,7 @@ function Index() {
   const posters = GROUPS[group]?.posters ?? PROMO;
   const p = posters[slide] ?? posters[0];
   const isPakem = group === 4;
+  const groupVideo = posters.find((x) => x.video);
   if (!p && !isPakem) return null;
   return (
     <main className="flex min-h-screen flex-col items-center gap-4 bg-background p-4 py-6">
@@ -159,6 +160,15 @@ function Index() {
         >
           {p.video ? `Download ${p.label} (MP4)` : `Download PNG ${p.label} (2160 × 2880, HD)`}
         </button>
+        {groupVideo && !p.video && (
+          <button
+            type="button"
+            onClick={() => download(groupVideo.src, groupVideo.file)}
+            className="rounded-full border border-rose/40 bg-paper px-7 py-3 font-semibold text-rose shadow-sm transition hover:bg-rose/5"
+          >
+            Download {groupVideo.label} (MP4)
+          </button>
+        )}
       </section>}
     </main>
   );
