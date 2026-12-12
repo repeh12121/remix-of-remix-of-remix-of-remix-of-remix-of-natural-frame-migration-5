@@ -46,3 +46,5 @@
 
 - [x] Turunkan bentuk footer story dan perhalus bayangan warna
 - [x] Dua slide nail art dari foto terbaru dengan frame Beauty tanpa kepang, beauty light dan detail warna jelas
+- [x] Slide nail art: foto utuh tanpa crop atau bayangan atas, tampilan tangan lebih bersih
+- [x] Slide nail art: hilangkan nomor halaman
