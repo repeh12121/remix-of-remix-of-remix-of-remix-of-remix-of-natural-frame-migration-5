@@ -18,3 +18,4 @@
 - [x] Pakem Cowok: foto hasil potongan, nama model dan capster, foto capster opsional, unduh PNG HD
 - [x] Pakem Cowok: lengkapi dengan foto dan nama contoh sesuai permintaan
 - [x] Cewek Terbaru: poster dokumentasi salon hari ini tanpa bingkai (6 foto asli), judul "Hari Ini di GGS Beauty"
+- [x] Cewek Terbaru: header dan footer GGS Beauty dikembalikan seperti aslinya, foto dokumentasi di tengah

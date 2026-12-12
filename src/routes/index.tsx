@@ -15,7 +15,7 @@ import promo from "@/assets/ggs-promo-weekend-beauty-50-barber-potong-20.png.ass
 import syarat from "@/assets/ggs-promo-weekend-syarat-foto-kuku-pijat.png.asset.json";
 import kolab from "@/assets/ggs-beauty-cowok-libur-kolaborasi.png.asset.json";
 import cowok from "@/assets/ggs-cowok-libur-latar-foto.png.asset.json";
-import dokumentasi from "@/assets/ggs-beauty-dokumentasi-hari-ini.png.asset.json";
+import dokumentasi from "@/assets/ggs-beauty-dokumentasi-header-footer.png.asset.json";
 import { PakemCowok } from "@/components/pakem-cowok";
 
 export const Route = createFileRoute("/")({
@@ -62,7 +62,7 @@ const LIBUR: Poster[] = [
 ];
 
 const CEWEK_TERBARU: Poster[] = [
-  { label: "Dokumentasi Hari Ini", src: dokumentasi.url, file: "ggs-beauty-dokumentasi-hari-ini-HD.png", alt: "Hari Ini di GGS Beauty, Sabtu, 12 Desember 2026: enam foto dokumentasi salon tanpa bingkai, nail, hair treatment, hair styling, pedicure, massage, dan ruang tunggu" },
+  { label: "Dokumentasi Hari Ini", src: dokumentasi.url, file: "ggs-beauty-dokumentasi-hari-ini-HD.png", alt: "Hari Ini di GGS Beauty, Sabtu, 12 Desember 2026: header dan footer GGS Beauty dengan enam foto dokumentasi salon tanpa bingkai, nail, hair treatment, hair styling, pedicure, massage, dan ruang tunggu" },
 ];
 
 const GROUPS = [
