@@ -15,6 +15,7 @@ import promo from "@/assets/ggs-promo-weekend-beauty-50-barber-potong-20.png.ass
 import syarat from "@/assets/ggs-promo-weekend-syarat-foto-kuku-pijat.png.asset.json";
 import kolab from "@/assets/ggs-beauty-cowok-libur-kolaborasi.png.asset.json";
 import cowok from "@/assets/ggs-cowok-libur-latar-foto.png.asset.json";
+import dokumentasi from "@/assets/ggs-beauty-dokumentasi-hari-ini.png.asset.json";
 import { PakemCowok } from "@/components/pakem-cowok";
 
 export const Route = createFileRoute("/")({
@@ -60,12 +61,17 @@ const LIBUR: Poster[] = [
   { label: "Cowok", src: cowok.url, file: "ggs-cowok-libur-hari-ini-HD.png", alt: "GGS Barber Hairstudio: Hari Ini Libur, besok buka kembali Sabtu, 12 Desember 2026" },
 ];
 
+const CEWEK_TERBARU: Poster[] = [
+  { label: "Dokumentasi Hari Ini", src: dokumentasi.url, file: "ggs-beauty-dokumentasi-hari-ini-HD.png", alt: "Hari Ini di GGS Beauty, Sabtu, 12 Desember 2026: enam foto dokumentasi salon tanpa bingkai, nail, hair treatment, hair styling, pedicure, massage, dan ruang tunggu" },
+];
+
 const GROUPS = [
   { label: "Promo Bersama", posters: PROMO },
   { label: "Harga Beauty", posters: HARGA_BEAUTY },
   { label: "Harga Cowok", posters: HARGA_COWOK },
   { label: "Hari Ini Libur", posters: LIBUR },
   { label: "Pakem Cowok", posters: [] },
+  { label: "Cewek Terbaru", posters: CEWEK_TERBARU },
 ];
 
 async function download(src: string, file: string) {
@@ -94,7 +100,7 @@ const selectClass =
   "w-full appearance-none rounded-xl border border-rose/25 bg-paper bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 8%22%3E%3Cpath d=%22M1 1l5 5 5-5%22 fill=%22none%22 stroke=%22%23b4536b%22 stroke-width=%221.6%22 stroke-linecap=%22round%22/%3E%3C/svg%3E')] bg-[length:12px] bg-[right_14px_center] bg-no-repeat py-2.5 pl-4 pr-10 text-sm font-semibold text-ink shadow-sm outline-none transition focus:border-rose";
 
 function Index() {
-  const [group, setGroup] = useState(4);
+  const [group, setGroup] = useState(5);
   const [slide, setSlide] = useState(0);
   const posters = GROUPS[group]?.posters ?? PROMO;
   const p = posters[slide] ?? posters[0];
