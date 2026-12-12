@@ -62,3 +62,4 @@
 - [x] Tingkatkan ketajaman ketiga slide nail art tanpa mengubah warna kuku atau identitas; unduhan PNG 2160 × 2880 ketiganya identik dengan render.
 - [x] Nail Art 4: desain putih dengan dekorasi pasir pantai dan tulisan We are open 09.00–21.00
 - [x] Nail Art 4: bersihkan dan ratakan kulit mengikuti contoh, tanpa mengubah kuku atau perhiasan
+- [x] Nail Art 4: pakai foto tangan yang sudah dirapikan pemilik, apa adanya
