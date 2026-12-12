@@ -1,7 +1,9 @@
 """Two full-frame GGS Beauty nail-art slides, 2160x2880, without braids or overlays.
-The complete Beauty header and scalloped footer are copied from the finished poster.
-The photo fills the canvas proportionally behind an opaque, clean original header;
-no transparent cutout, added shadow, veil, title or page number covers the artwork.
+The original Beauty logo, wordmark and scalloped footer come from the finished poster.
+Each photo fills the whole canvas proportionally, including behind the header.
+The header photo is softly dulled with a translucent fade, never replaced by a panel;
+the crisp original logo and wordmark sit above it without an added shadow.
+No veil, title or page number covers the main photo.
 A gentle deterministic skin cleanup evens the hands while preserving the nails and fine detail.
 Environment: BEAUTY_BASE (poster PNG), BEAUTY_PHOTOS (beauty_light.py FSR1.png/FSR2.png).
 Output directory is argv[1]."""
@@ -17,7 +19,7 @@ W, H = 2160, 2880
 K = W / 1050
 PAPER = (253, 240, 243)
 FY0, FR = round(1253.5 * K) + 20, 54
-HEAD = 500
+HEAD, FADE = 500, 720
 PAGES = [('FSR1', '01'), ('FSR2', '02')]
 
 def clean_hands(photo):
@@ -35,10 +37,40 @@ def clean_hands(photo):
     cleaned = cleaned * (1 - .45 * mask) + np.clip(cleaned * tint, 0, 1) * (.45 * mask)
     return Image.fromarray((np.clip(cleaned, 0, 1) * 255).astype(np.uint8))
 
+def smoothstep(value):
+    return value * value * (3 - 2 * value)
+
 base = Image.open(BASE).convert('RGB')
-# Copy the complete original header, including its clean paper backdrop.
-# An opaque strip keeps the wordmark crisp and avoids dark cutout/shadow edges.
-header = base.crop((0, 0, W, HEAD))
+# Keep the original circular logo but exclude the poster's outer drop shadow.
+LOGO_BOX = (145, 135, 475, 465)
+logo = base.crop(LOGO_BOX).convert('RGBA')
+S = 4
+logo_mask = Image.new('L', (logo.width * S, logo.height * S), 0)
+ld = ImageDraw.Draw(logo_mask)
+ld.ellipse((8 * S, 8 * S, (logo.width - 8) * S, (logo.height - 8) * S), fill=255)
+logo.putalpha(logo_mask.resize(logo.size, Image.LANCZOS))
+
+# Lift only the original Beauty / Salon & Spa ink; its paper backdrop stays transparent.
+WORD_BOX = (1670, 215, 2045, 405)
+wordmark = base.crop(WORD_BOX).convert('RGBA')
+word_pixels = np.asarray(wordmark.convert('RGB'), dtype=np.int16)
+difference = np.max(np.abs(word_pixels - np.array(PAPER, dtype=np.int16)), axis=2)
+word_alpha = np.clip((difference - 18) / 28 * 255, 0, 255).astype(np.uint8)
+wordmark.putalpha(Image.fromarray(word_alpha))
+
+# A translucent paper tint dulls the same header photo, then fades smoothly into it.
+tint_mask = Image.new('L', (W, FADE), 148)
+fade_mask = Image.new('L', (1, FADE))
+fade_pixels = []
+for y in range(FADE):
+    if y <= 440:
+        alpha = 255
+    else:
+        t = (y - 440) / (FADE - 1 - 440)
+        alpha = round(255 * (1 - smoothstep(t)))
+    fade_pixels.append(alpha)
+fade_mask.putdata(fade_pixels)
+fade_mask = fade_mask.resize((W, FADE))
 
 # The original Beauty scallop, with no braid and no additional shadow above it.
 S = 2
@@ -53,16 +85,20 @@ for stem, number in PAGES:
     photo = clean_hands(Image.open(PHOTOS + stem + '.png'))
     photo = ImageEnhance.Color(photo).enhance(1.035)
     photo = ImageEnhance.Contrast(photo).enhance(1.02)
-    # Cover the entire canvas proportionally: no backdrop and no stretching.
+    # Cover the entire canvas proportionally: no replacement backdrop and no stretching.
     scale = max(W / photo.width, H / photo.height)
     size = (round(photo.width * scale), round(photo.height * scale))
     photo = photo.resize(size, Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.2, 70, 2))
     left = (photo.width - W) // 2
     top = (photo.height - H) // 2
     img = photo.crop((left, top, left + W, top + H))
-    img.paste(header, (0, 0))
+    header_photo = img.crop((0, 0, W, FADE)).filter(ImageFilter.GaussianBlur(22))
+    dulled = Image.composite(Image.new('RGB', (W, FADE), PAPER), header_photo, tint_mask)
+    img.paste(dulled, (0, 0), fade_mask)
+    img.paste(logo, LOGO_BOX[:2], logo)
+    img.paste(wordmark, WORD_BOX[:2], wordmark)
     img.paste(base, (0, 0), pm)
     out = f'{OUT}ggs-beauty-nail-art-full-bleed-{number}.png'
     img.save(out, optimize=True)
     img.resize((900, 1200), Image.LANCZOS).save(f'{OUT}preview-full-bleed-{number}.png')
-    print(out, 'photo fills the entire canvas', (W, H))
+    print(out, 'same photo dulled behind a clear header', (W, H))

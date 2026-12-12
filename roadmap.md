@@ -51,3 +51,4 @@
 - [x] Slide nail art: foto memenuhi seluruh frame tanpa ruang kosong samping atau pemanjangan
 - [x] Slide nail art: foto penuh sampai atas dan bawah tanpa latar pink yang terlihat
 - [x] Rapikan header Beauty: gunakan header asli utuh agar teks jelas tanpa bayangan tambahan
+- [x] Header nail art: pertahankan foto sebagai latar dan hanya redupkan, tanpa bidang pink pengganti
