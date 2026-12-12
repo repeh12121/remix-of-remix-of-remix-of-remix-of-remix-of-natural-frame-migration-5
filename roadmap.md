@@ -33,3 +33,9 @@
 - [x] Poster reminder promo Minggu 13 Desember: wajib reservasi, tanpa reservasi diskon 15%; gaya sampul berbeda dari sampul promo
 - [x] Hair Treatment: Masker ketombe 150.000 (ganti Treatment ketombe 120.000), Treatment ketombe 250.000 ditambah, Masker dihapus
 - [x] Story 9:16 "Jangan Lupa Reservasi buat besok" (Minggu, 13 Desember) dengan header dan footer gabungan, terpasang di Promo Bersama
+
+- [x] Tepatkan tampilan Story Reservasi ke 9:16 dan label unduh 2160 × 3840, tanpa mengubah desain.
+
+- [x] Tambahkan foto nail art realistis ke Story Reservasi: tangan pelanggan, karyawan bermasker dan blazer pink; identitas tetap.
+
+- [x] Rapikan ukuran dan jarak header–footer pada Story Reservasi, tetap menggunakan identitas gabungan.
