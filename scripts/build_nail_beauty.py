@@ -1,13 +1,12 @@
-"""Two full-bleed GGS Beauty nail-art slides, 2160x2880, without braids or overlays.
-The Beauty header artwork and scalloped footer are lifted from the finished poster.
-Each photo fills the whole canvas from top to bottom with a proportional cover crop;
-the pink paper backdrop is removed, while the original logo, wordmark and ribbon remain.
-No shadow, veil, title or page number covers the photo.
+"""Two full-frame GGS Beauty nail-art slides, 2160x2880, without braids or overlays.
+The complete Beauty header and scalloped footer are copied from the finished poster.
+The photo fills the canvas proportionally behind an opaque, clean original header;
+no transparent cutout, added shadow, veil, title or page number covers the artwork.
 A gentle deterministic skin cleanup evens the hands while preserving the nails and fine detail.
 Environment: BEAUTY_BASE (poster PNG), BEAUTY_PHOTOS (beauty_light.py FSR1.png/FSR2.png).
 Output directory is argv[1]."""
 from PIL import Image, ImageDraw, ImageFilter, ImageEnhance
-from scipy.ndimage import gaussian_filter, binary_propagation
+from scipy.ndimage import gaussian_filter
 import numpy as np, os, sys
 
 BASE = os.environ.get('BEAUTY_BASE', '/tmp/nail-beauty/src/ggs-beauty-libur-footer-polos.png')
@@ -37,20 +36,9 @@ def clean_hands(photo):
     return Image.fromarray((np.clip(cleaned, 0, 1) * 255).astype(np.uint8))
 
 base = Image.open(BASE).convert('RGB')
-# Lift the header artwork without its paper backdrop. Enclosed logo paper stays intact.
-header = base.crop((0, 0, W, HEAD)).convert('RGBA')
-pixels = np.asarray(header.convert('RGB'), dtype=np.int16)
-difference = np.max(np.abs(pixels - np.array(PAPER, dtype=np.int16)), axis=2)
-candidate = difference < 55
-seeds = np.zeros(candidate.shape, dtype=bool)
-seeds[0, :] = candidate[0, :]
-seeds[-1, :] = candidate[-1, :]
-seeds[:, 0] = candidate[:, 0]
-seeds[:, -1] = candidate[:, -1]
-outer_paper = binary_propagation(seeds, mask=candidate)
-alpha = np.full(difference.shape, 255, dtype=np.uint8)
-alpha[outer_paper] = np.clip((difference[outer_paper] - 10) / 35 * 255, 0, 255).astype(np.uint8)
-header.putalpha(Image.fromarray(alpha))
+# Copy the complete original header, including its clean paper backdrop.
+# An opaque strip keeps the wordmark crisp and avoids dark cutout/shadow edges.
+header = base.crop((0, 0, W, HEAD))
 
 # The original Beauty scallop, with no braid and no additional shadow above it.
 S = 2
@@ -72,7 +60,7 @@ for stem, number in PAGES:
     left = (photo.width - W) // 2
     top = (photo.height - H) // 2
     img = photo.crop((left, top, left + W, top + H))
-    img.paste(header, (0, 0), header)
+    img.paste(header, (0, 0))
     img.paste(base, (0, 0), pm)
     out = f'{OUT}ggs-beauty-nail-art-full-bleed-{number}.png'
     img.save(out, optimize=True)
