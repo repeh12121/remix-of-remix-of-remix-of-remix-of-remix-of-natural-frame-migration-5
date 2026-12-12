@@ -1,6 +1,7 @@
-"""Two full-photo GGS Beauty nail-art slides, 2160x2880, without braids or overlays.
+"""Two full-frame GGS Beauty nail-art slides, 2160x2880, without braids or overlays.
 The Beauty header and scalloped footer are copied pixel for pixel from the finished poster.
-Each complete photo is contained without cropping or distortion; no shadow, veil or text covers it.
+Each photo fills the entire frame between them with a centered proportional cover crop;
+no empty side areas, shadow, veil, title or page number covers the photo.
 A gentle deterministic skin cleanup evens the hands while preserving the nails and fine detail.
 Environment: BEAUTY_BASE (poster PNG), BEAUTY_PHOTOS (beauty_light.py FSR1.png/FSR2.png).
 Output directory is argv[1]."""
@@ -48,15 +49,18 @@ for stem, number in PAGES:
     photo = clean_hands(Image.open(PHOTOS + stem + '.png'))
     photo = ImageEnhance.Color(photo).enhance(1.035)
     photo = ImageEnhance.Contrast(photo).enhance(1.02)
-    # Contain, never cover: every source pixel remains visible and the aspect ratio is unchanged.
-    scale = min(W / photo.width, (PB - PT) / photo.height)
+    # Cover the whole frame proportionally: no empty sides and no stretching.
+    scale = max(W / photo.width, (PB - PT) / photo.height)
     size = (round(photo.width * scale), round(photo.height * scale))
     photo = photo.resize(size, Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.2, 70, 2))
+    left = (photo.width - W) // 2
+    top = (photo.height - (PB - PT)) // 2
+    photo = photo.crop((left, top, left + W, top + PB - PT))
     img = Image.new('RGB', (W, H), PAPER)
-    img.paste(photo, ((W - photo.width) // 2, PT))
+    img.paste(photo, (0, PT))
     img.paste(base.crop((0, 0, W, HEAD)), (0, 0))
     img.paste(base, (0, 0), pm)
-    out = f'{OUT}ggs-beauty-nail-art-full-{number}.png'
+    out = f'{OUT}ggs-beauty-nail-art-frame-{number}.png'
     img.save(out, optimize=True)
-    img.resize((900, 1200), Image.LANCZOS).save(f'{OUT}preview-full-{number}.png')
-    print(out, 'photo', size, 'source fully visible')
+    img.resize((900, 1200), Image.LANCZOS).save(f'{OUT}preview-frame-{number}.png')
+    print(out, 'photo fills the complete frame', (W, PB - PT))
