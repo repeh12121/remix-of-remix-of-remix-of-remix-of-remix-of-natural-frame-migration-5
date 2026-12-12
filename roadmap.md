@@ -70,3 +70,4 @@
 - [x] Nail Art 1: ganti foto kiriman baru, kualitas sama dengan Nail Art 4
 - [x] Nail Art 2: ganti foto kiriman baru, kualitas sama dengan Nail Art 4
 - [x] Nail Art 3: hapus dari halaman
+- [x] Unduhan di HP: lewat menu bagikan (Simpan Gambar) supaya masuk Galeri

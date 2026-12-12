@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import harga1 from "@/assets/ggs-harga-promo-beauty-revisi-1-nail.png.asset.json";
 import harga2 from "@/assets/ggs-harga-promo-bersama-2-hair.png.asset.json";
@@ -28,6 +28,7 @@ import nailArt4 from "@/assets/ggs-beauty-nail-art-jam-buka-tajam-04.png.asset.j
 import videoMajalah from "@/assets/ggs-beauty-hari-ini-grid.mp4.asset.json";
 import contactCenter from "@/assets/ggs-contact-center-beauty-barber.png.asset.json";
 import { PakemCowok } from "@/components/pakem-cowok";
+import { siapkanUnduhan, unduh } from "@/lib/unduh";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -100,28 +101,6 @@ const GROUPS = [
   { label: "Contact Center", posters: CONTACT },
 ];
 
-async function download(src: string, file: string) {
-  // Inside the editor preview (an iframe) browsers often block downloads: open the HD file in a new tab instead.
-  if (window.self !== window.top) {
-    window.open(src, "_blank", "noopener");
-    return;
-  }
-  try {
-    const res = await fetch(src);
-    if (!res.ok) throw new Error(String(res.status));
-    const url = URL.createObjectURL(await res.blob());
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = file;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  } catch {
-    window.open(src, "_blank", "noopener");
-  }
-}
-
 const selectClass =
   "w-full appearance-none rounded-xl border border-rose/25 bg-paper bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 8%22%3E%3Cpath d=%22M1 1l5 5 5-5%22 fill=%22none%22 stroke=%22%23b4536b%22 stroke-width=%221.6%22 stroke-linecap=%22round%22/%3E%3C/svg%3E')] bg-[length:12px] bg-[right_14px_center] bg-no-repeat py-2.5 pl-4 pr-10 text-sm font-semibold text-ink shadow-sm outline-none transition focus:border-rose";
 
@@ -132,6 +111,11 @@ function Index() {
   const p = posters[slide] ?? posters[0];
   const isPakem = group === 4;
   const groupVideo = posters.find((x) => x.video);
+  const imageSrc = p && !p.video && !isPakem ? p.src : null;
+  useEffect(() => {
+    // Phones save through the share sheet, which needs the file ready before the tap.
+    if (imageSrc && window.matchMedia("(pointer: coarse)").matches) siapkanUnduhan(imageSrc).catch(() => {});
+  }, [imageSrc]);
   if (!p && !isPakem) return null;
   return (
     <main className="flex min-h-screen flex-col items-center gap-4 bg-background p-4 py-6">
@@ -171,15 +155,18 @@ function Index() {
         )}
         <button
           type="button"
-          onClick={() => download(p.src, p.file)}
+          onClick={() => unduh(p.src, p.file)}
           className="rounded-full bg-rose px-7 py-3 font-semibold text-paper shadow-poster transition hover:opacity-90"
         >
           {p.video ? `Download ${p.label} (MP4)` : `Download PNG ${p.label} (2160 × ${p.height ?? 2880}, HD)`}
         </button>
+        <p className="hidden text-center text-xs text-ink/60 [@media(pointer:coarse)]:block">
+          Di HP: tekan tombol, lalu pilih <b>Simpan Gambar</b> supaya masuk Galeri.
+        </p>
         {groupVideo && !p.video && (
           <button
             type="button"
-            onClick={() => download(groupVideo.src, groupVideo.file)}
+            onClick={() => unduh(groupVideo.src, groupVideo.file)}
             className="rounded-full border border-rose/40 bg-paper px-7 py-3 font-semibold text-rose shadow-sm transition hover:bg-rose/5"
           >
             Download {groupVideo.label} (MP4)
