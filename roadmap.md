@@ -25,3 +25,4 @@
 - [x] Cewek Terbaru: foto hair styling baru masuk halaman Hair; semua foto dicerahkan gaya beauty light (slide, poster, video)
 - [x] Cewek Terbaru: cahaya foto diturunkan (beauty light terlalu terang)
 - [x] Cewek Terbaru: video penuh, semua 11 foto bergantian satu per satu dan berulang, tampil di halaman
+- [x] Cewek Terbaru: video di halaman diganti ke gaya grid (beberapa foto per halaman, bergeser), bukan satu per satu
