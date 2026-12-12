@@ -1,12 +1,13 @@
-"""Two full-frame GGS Beauty nail-art slides, 2160x2880, without braids or overlays.
-The Beauty header and scalloped footer are copied pixel for pixel from the finished poster.
-Each photo fills the entire frame between them with a centered proportional cover crop;
-no empty side areas, shadow, veil, title or page number covers the photo.
+"""Two full-bleed GGS Beauty nail-art slides, 2160x2880, without braids or overlays.
+The Beauty header artwork and scalloped footer are lifted from the finished poster.
+Each photo fills the whole canvas from top to bottom with a proportional cover crop;
+the pink paper backdrop is removed, while the original logo, wordmark and ribbon remain.
+No shadow, veil, title or page number covers the photo.
 A gentle deterministic skin cleanup evens the hands while preserving the nails and fine detail.
 Environment: BEAUTY_BASE (poster PNG), BEAUTY_PHOTOS (beauty_light.py FSR1.png/FSR2.png).
 Output directory is argv[1]."""
 from PIL import Image, ImageDraw, ImageFilter, ImageEnhance
-from scipy.ndimage import gaussian_filter
+from scipy.ndimage import gaussian_filter, binary_propagation
 import numpy as np, os, sys
 
 BASE = os.environ.get('BEAUTY_BASE', '/tmp/nail-beauty/src/ggs-beauty-libur-footer-polos.png')
@@ -17,7 +18,7 @@ W, H = 2160, 2880
 K = W / 1050
 PAPER = (253, 240, 243)
 FY0, FR = round(1253.5 * K) + 20, 54
-PT, PB, HEAD = 500, FY0 - FR, 500
+HEAD = 500
 PAGES = [('FSR1', '01'), ('FSR2', '02')]
 
 def clean_hands(photo):
@@ -36,6 +37,21 @@ def clean_hands(photo):
     return Image.fromarray((np.clip(cleaned, 0, 1) * 255).astype(np.uint8))
 
 base = Image.open(BASE).convert('RGB')
+# Lift the header artwork without its paper backdrop. Enclosed logo paper stays intact.
+header = base.crop((0, 0, W, HEAD)).convert('RGBA')
+pixels = np.asarray(header.convert('RGB'), dtype=np.int16)
+difference = np.max(np.abs(pixels - np.array(PAPER, dtype=np.int16)), axis=2)
+candidate = difference < 55
+seeds = np.zeros(candidate.shape, dtype=bool)
+seeds[0, :] = candidate[0, :]
+seeds[-1, :] = candidate[-1, :]
+seeds[:, 0] = candidate[:, 0]
+seeds[:, -1] = candidate[:, -1]
+outer_paper = binary_propagation(seeds, mask=candidate)
+alpha = np.full(difference.shape, 255, dtype=np.uint8)
+alpha[outer_paper] = np.clip((difference[outer_paper] - 10) / 35 * 255, 0, 255).astype(np.uint8)
+header.putalpha(Image.fromarray(alpha))
+
 # The original Beauty scallop, with no braid and no additional shadow above it.
 S = 2
 pm = Image.new('L', (W * S, H * S), 0)
@@ -49,18 +65,16 @@ for stem, number in PAGES:
     photo = clean_hands(Image.open(PHOTOS + stem + '.png'))
     photo = ImageEnhance.Color(photo).enhance(1.035)
     photo = ImageEnhance.Contrast(photo).enhance(1.02)
-    # Cover the whole frame proportionally: no empty sides and no stretching.
-    scale = max(W / photo.width, (PB - PT) / photo.height)
+    # Cover the entire canvas proportionally: no backdrop and no stretching.
+    scale = max(W / photo.width, H / photo.height)
     size = (round(photo.width * scale), round(photo.height * scale))
     photo = photo.resize(size, Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.2, 70, 2))
     left = (photo.width - W) // 2
-    top = (photo.height - (PB - PT)) // 2
-    photo = photo.crop((left, top, left + W, top + PB - PT))
-    img = Image.new('RGB', (W, H), PAPER)
-    img.paste(photo, (0, PT))
-    img.paste(base.crop((0, 0, W, HEAD)), (0, 0))
+    top = (photo.height - H) // 2
+    img = photo.crop((left, top, left + W, top + H))
+    img.paste(header, (0, 0), header)
     img.paste(base, (0, 0), pm)
-    out = f'{OUT}ggs-beauty-nail-art-frame-{number}.png'
+    out = f'{OUT}ggs-beauty-nail-art-full-bleed-{number}.png'
     img.save(out, optimize=True)
-    img.resize((900, 1200), Image.LANCZOS).save(f'{OUT}preview-frame-{number}.png')
-    print(out, 'photo fills the complete frame', (W, PB - PT))
+    img.resize((900, 1200), Image.LANCZOS).save(f'{OUT}preview-full-bleed-{number}.png')
+    print(out, 'photo fills the entire canvas', (W, H))
