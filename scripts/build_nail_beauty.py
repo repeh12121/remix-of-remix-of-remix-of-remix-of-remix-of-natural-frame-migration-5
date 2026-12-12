@@ -19,7 +19,13 @@ K = W / 1050
 PAPER = (253, 240, 243)
 FY0, FR = round(1253.5 * K) + 20, 54
 HEAD, FADE = 500, 720
-PAGES = [('FSR1', '01'), ('FSR2', '02'), ('FSR3', '03')]
+PAGES = [('FSR1', '01'), ('FSR2', '02'), ('FSR3', '03'), ('FSR4', '04')]
+# NAIL_PAGES=04 renders only those pages; NAIL_READY lists pages whose photo the owner
+# already retouched, used as it is (no clean_hands, no colour or contrast lift).
+if os.environ.get('NAIL_PAGES'):
+    PAGES = [p for p in PAGES if p[1] in os.environ['NAIL_PAGES'].split(',')]
+READY = set(os.environ.get('NAIL_READY', '').split(','))
+CENTER = {'04': (.5, .62)}
 
 def clean_hands(photo):
     """Subtle skin-only chroma smoothing and cast correction; dark/metallic nails stay untouched."""
@@ -43,15 +49,26 @@ base = Image.open(BASE).convert('RGB')
 # Keep the original circular logo artwork, without its outer ring and drop shadow.
 # The owner's HD logo (checkerboard baked in), cut to its outer gold ring and downsampled once.
 LOGO_HD = os.environ.get('BEAUTY_LOGO', '/tmp/nail-beauty/logo-hd.png')
-hd = Image.open(LOGO_HD).convert('RGBA')
-S = 4
-m = Image.new('L', (hd.width * S, hd.height * S), 0)
-ImageDraw.Draw(m).ellipse((3 * S, 3 * S, 1239 * S, 1225 * S), fill=255)
-hd.putalpha(m.resize(hd.size, Image.LANCZOS))
-hd = hd.crop((0, 0, 1242, 1228))
 LOGO_D = 340
-logo = hd.resize((LOGO_D, round(LOGO_D * 1228 / 1242)), Image.LANCZOS)
 LOGO_BOX = (140, 130)
+# With the HD logo gone, NAIL_LOGO_FROM lifts the placed logo pixel for pixel from a finished
+# full-frame nail slide (a hair inside its rim so none of that slide's photo comes along).
+LOGO_FROM = os.environ.get('NAIL_LOGO_FROM')
+if LOGO_FROM:
+    lh = round(LOGO_D * 1228 / 1242)
+    logo = Image.open(LOGO_FROM).convert('RGB').crop((LOGO_BOX[0], LOGO_BOX[1], LOGO_BOX[0] + LOGO_D, LOGO_BOX[1] + lh)).convert('RGBA')
+    S = 4
+    m = Image.new('L', (LOGO_D * S, lh * S), 0)
+    ImageDraw.Draw(m).ellipse((2.5 * S, 2.5 * S, (LOGO_D - 2.5) * S, (lh - 2.5) * S), fill=255)
+    logo.putalpha(m.resize(logo.size, Image.LANCZOS))
+else:
+    hd = Image.open(LOGO_HD).convert('RGBA')
+    S = 4
+    m = Image.new('L', (hd.width * S, hd.height * S), 0)
+    ImageDraw.Draw(m).ellipse((3 * S, 3 * S, 1239 * S, 1225 * S), fill=255)
+    hd.putalpha(m.resize(hd.size, Image.LANCZOS))
+    hd = hd.crop((0, 0, 1242, 1228))
+    logo = hd.resize((LOGO_D, round(LOGO_D * 1228 / 1242)), Image.LANCZOS)
 
 # Lift only the original Beauty / Salon & Spa ink; its paper backdrop stays transparent.
 WORD_BOX = (1670, 215, 2045, 405)
@@ -98,11 +115,13 @@ for x in range(-FR, W + 2 * FR, 2 * FR):
 pm = pm.resize((W, H), Image.LANCZOS)
 
 for stem, number in PAGES:
-    photo = clean_hands(Image.open(PHOTOS + stem + '.png'))
-    photo = ImageEnhance.Color(photo).enhance(1.035)
-    photo = ImageEnhance.Contrast(photo).enhance(1.02)
+    photo = Image.open(PHOTOS + stem + '.png').convert('RGB')
+    if number not in READY:
+        photo = clean_hands(photo)
+        photo = ImageEnhance.Color(photo).enhance(1.035)
+        photo = ImageEnhance.Contrast(photo).enhance(1.02)
     # Cover the entire canvas proportionally: no replacement backdrop and no stretching.
-    img = ImageOps.fit(photo, (W, H), Image.LANCZOS, centering=(.5, .5))
+    img = ImageOps.fit(photo, (W, H), Image.LANCZOS, centering=CENTER.get(number, (.5, .5)))
     # Sharpen only luminance after the single final resize: preserve metallic nail colour,
     # avoid repeated resampling, and keep the unchanged logo/footer outside this pass.
     ycbcr = img.convert('YCbCr')
