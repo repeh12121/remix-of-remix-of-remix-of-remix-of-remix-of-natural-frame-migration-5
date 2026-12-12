@@ -60,3 +60,4 @@
 - [x] Nail Art 3: slide ketiga dari foto baru (FullSizeRender-4), gaya sama
 - [x] Render ulang Nail Art 3 dari foto asli yang sama 4032 × 2268; versi potret dari pengambilan yang sama tidak tersedia.
 - [x] Tingkatkan ketajaman ketiga slide nail art tanpa mengubah warna kuku atau identitas; unduhan PNG 2160 × 2880 ketiganya identik dengan render.
+- [x] Nail Art 4: desain putih dengan dekorasi pasir pantai dan tulisan We are open 09.00–21.00
