@@ -32,3 +32,4 @@
 - [x] Syarat promo: wajib reservasi H-1; tanpa reservasi hanya diskon 15% dengan ketentuan dari admin
 - [x] Poster reminder promo Minggu 13 Desember: wajib reservasi, tanpa reservasi diskon 15%; gaya sampul berbeda dari sampul promo
 - [x] Hair Treatment: Masker ketombe 150.000 (ganti Treatment ketombe 120.000), Treatment ketombe 250.000 ditambah, Masker dihapus
+- [x] Story 9:16 "Jangan Lupa Reservasi buat besok" (Minggu, 13 Desember) dengan header dan footer gabungan, terpasang di Promo Bersama

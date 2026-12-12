@@ -14,6 +14,7 @@ import beautyBaru from "@/assets/ggs-beauty-libur-footer-polos.png.asset.json";
 import promo from "@/assets/ggs-promo-weekend-beauty-50-barber-potong-20.png.asset.json";
 import syarat from "@/assets/ggs-promo-weekend-syarat-reservasi-15.png.asset.json";
 import reminder from "@/assets/ggs-reminder-promo-minggu-13-desember.png.asset.json";
+import story from "@/assets/ggs-story-reservasi-minggu-13.png.asset.json";
 import kolab from "@/assets/ggs-beauty-cowok-libur-kolaborasi.png.asset.json";
 import cowok from "@/assets/ggs-cowok-libur-latar-foto.png.asset.json";
 import dokumentasi from "@/assets/ggs-beauty-dokumentasi-lembut.png.asset.json";
@@ -43,6 +44,7 @@ type Poster = { label: string; src: string; file: string; alt: string; video?: {
 
 const PROMO: Poster[] = [
   { label: "Reminder Minggu", src: reminder.url, file: "ggs-reminder-promo-minggu-13-desember-HD.png", alt: "GGS Beauty dan GGS Barber, reminder promo weekend: besok Minggu, 13 Desember 2026, wajib reservasi, reservasi hari ini untuk treatment besok. Sudah reservasi promo berlaku, tanpa reservasi hanya diskon 15% dengan ketentuan dari admin" },
+  { label: "Story Reservasi", src: story.url, file: "ggs-story-reservasi-minggu-13-HD.png", alt: "Story 9:16 GGS Beauty dan GGS Barber: jangan lupa reservasi buat besok ya, Minggu 13 Desember 2026, karena untuk dapatkan promo harus reservasi. Sudah reservasi promo berlaku, tanpa reservasi hanya diskon 15% dengan ketentuan dari admin" },
   { label: "Poster Promo", src: promo.url, file: "ggs-promo-weekend-diskon-50-HD.png", alt: "GGS Beauty dan GGS Barber: spesial weekend Sabtu & Minggu, Beauty all treatment diskon 50%, Barber potong rambut diskon 20% dan lainnya 50%, dari harga normal, 12 – 13 Desember 2026, booking sebelum penuh" },
   { label: "Syarat Promo", src: syarat.url, file: "ggs-promo-weekend-syarat-booking-h1-HD.png", alt: "GGS Beauty dan GGS Barber, syarat promo weekend 12 – 13 Desember 2026: wajib booking H-1, sehari sebelum treatment. Sudah booking H-1 promo berlaku, datang tanpa reservasi hanya diskon 15% dengan ketentuan dari admin" },
 ];
